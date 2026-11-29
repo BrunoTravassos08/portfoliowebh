@@ -41,6 +41,32 @@ window.SITE = {
   // apps e sistemas da Blocko: cada um abre app.html?a=<id>, com as telas em img/apps/<id>/
   // m-*.webp = telas do celular, d-*.webp = telas do sistema web; carousel = posts de lançamento
   apps: {
+    pedali: {
+      name: 'Pedali Açaí', eyebrow: 'Case · Site', category: 'Webdesign', webFirst: true,
+      who: 'Pedala que o açaí tá no ponto.',
+      lede: 'Site para a <strong>Pedali Açaí</strong>, açaiteria no Jiquiá, em Recife, com mais de 11 mil seguidores no Instagram. Meu trabalho foi o <strong>webdesign e o desenvolvimento do site</strong>, numa página só, feita para dar vontade e virar pedido.<br><br>O roxo do açaí com o verde-limão da marca dá o tom, com títulos grossos, letra cursiva nos detalhes e faixas de acompanhamentos correndo pela tela. Logo na abertura, uma <strong>tigela em 3D gira</strong> com o mouse (ou com o dedo, no celular). Em <strong>Camada por camada</strong>, o copo vai enchendo conforme a página rola, do açaí no fundo até o morango no topo. No <strong>Monte seu açaí</strong>, o cliente escolhe tamanho, acompanhamentos e forma de receber, vê a tigela ganhando forma e manda o <strong>pedido pronto para o WhatsApp</strong> da loja. Fecham a página os queridinhos da casa, com fotos do Instagram, e o endereço com horário e rota.',
+      facts: [['Cliente', 'Pedali Açaí · Jiquiá, Recife/PE'], ['Meu papel', 'Webdesign e desenvolvimento do site'], ['Entregas', 'Página única com tigela 3D interativa, copo que enche com a rolagem, montador de açaí com pedido pelo WhatsApp, cardápio de destaques, versão para celular'], ['Ano', '2026']],
+      bg: '#1C0724', accent: '#C3E02F', status: '#ffffff',
+      webLabel: 'Site', webTitle: 'O site no <em>computador.</em>', phoneTitle: 'O site no <em>celular.</em>',
+      web: [
+        ['inicio', 'Início', 'Chamada principal, horário, endereço e a tigela 3D que gira com o mouse.'],
+        ['camadas', 'Camada por camada', 'O copo enche conforme a página rola, e os números da casa logo abaixo.'],
+        ['monte', 'Monte seu açaí', 'Tamanho, acompanhamentos e forma de receber, com a tigela mudando a cada escolha.'],
+        ['pedido', 'Seu pedido', 'O resumo vira uma mensagem pronta para o WhatsApp da loja.'],
+        ['cardapio', 'Os queridinhos', 'Os açaís mais pedidos, com fotos tiradas do Instagram da casa.'],
+        ['visite', 'Visite', 'Horário, endereço, delivery e os atalhos para rota e Instagram.'],
+        ['rodape', 'Chamada final', 'Último convite para montar o açaí e o rodapé com horário e endereço.']
+      ],
+      phone: [
+        ['inicio', 'Início', 'A tigela gira com o dedo e os botões ficam ao alcance do polegar.'],
+        ['camadas', 'Camada por camada', 'O copo enchendo na rolagem, em tela cheia.'],
+        ['monte', 'Monte seu açaí', 'A tigela no topo e as escolhas logo abaixo.'],
+        ['pedido', 'Seu pedido', 'Barra fixa com o resumo e o botão Pedir sempre à mão.'],
+        ['cardapio', 'Os queridinhos', 'Cards que deslizam para o lado.'],
+        ['visite', 'Visite', 'Endereço, horário e botões grandes para rota e Instagram.'],
+        ['rodape', 'Chamada final', 'Convite para pedir e o rodapé enxuto.']
+      ]
+    },
     brovier: {
       name: 'Brovier', eyebrow: 'Case · Site', category: 'Webdesign', webFirst: true,
       who: 'Tempo é luxo.',
@@ -338,6 +364,12 @@ window.SITE = {
     }
   },
   projects: [
+    {
+      id: 'pedali', added: '2026-11-29', photo: 'apps/pedali/icon', photoLogo: true, page: 'app.html?a=pedali',
+      name: 'Pedali Açaí', role: 'Site de açaiteria', category: 'Webdesign', featured: false,
+      summary: 'Webdesign e desenvolvimento do site da Pedali Açaí, em Recife: tigela 3D que gira com o mouse, copo que enche com a rolagem e um montador de açaí que manda o pedido pronto para o WhatsApp.',
+      tags: ['Webdesign', 'Front-end', 'Site'], slides: ['apps/pedali/cover']
+    },
     {
       id: 'atlas', added: '2026-11-25', photo: 'apps/atlas/icon', photoLogo: true, page: 'app.html?a=atlas',
       name: 'Atlas', role: 'Assistente de IA por voz', category: 'Apps e sistemas', featured: false,
