@@ -41,6 +41,30 @@ window.SITE = {
   // apps e sistemas da Blocko: cada um abre app.html?a=<id>, com as telas em img/apps/<id>/
   // m-*.webp = telas do celular, d-*.webp = telas do sistema web; carousel = posts de lançamento
   apps: {
+    georgia: {
+      name: 'Georgia G Beauty', eyebrow: 'Case · Site e painel', category: 'Webdesign', webFirst: true,
+      who: 'Realçando a beleza que existe em você.',
+      lede: 'Site-catálogo para a <strong>Georgia G Beauty</strong>, revendedora de perfumes Natura e O Boticário e lingerie Avon em Recife. Meu trabalho foi o <strong>webdesign e o desenvolvimento do site</strong>, com um <strong>painel para ela mesma cuidar dos produtos</strong>.<br><br>O tom é de perfumaria: rosa-pó, dourado do logo, um vinho profundo nos botões e uma serifa clássica nos títulos. No topo, os três perfumes em destaque aparecem em <strong>arcos que acompanham o mouse</strong>, com o do meio marcado como Top 1. A cliente filtra o catálogo por marca e categoria, busca e ordena por preço, abre a <strong>ficha de cada produto</strong> com fotos, tamanhos e quantidade e toca em <strong>Pedir pelo WhatsApp</strong>, com a mensagem já escrita. Sem cadastro e sem carrinho. Tem ainda uma página de <strong>Revistas</strong> do ciclo para ver ou baixar em PDF.<br><br>No <strong>painel da administradora</strong>, a Georgia cadastra e edita produtos, preços, tamanhos, estoque e fotos, escolhe os destaques do topo, sobe as revistas e troca a faixa de campanha, tudo sem mexer em código.',
+      facts: [['Cliente', 'Georgia G Beauty · Recife/PE'], ['Meu papel', 'Webdesign e desenvolvimento do site e do painel'], ['Entregas', 'Página inicial com destaques, catálogo com filtros e busca, ficha do produto com pedido pelo WhatsApp, página de revistas, painel para cadastrar produtos, versão para celular'], ['Ano', '2026']],
+      bg: '#2E1426', accent: '#B48A44', status: '#ffffff',
+      webLabel: 'Site', webTitle: 'O site no <em>computador.</em>', phoneTitle: 'O site no <em>celular.</em>',
+      web: [
+        ['inicio', 'Início', 'Logo, chamada e os três perfumes em destaque, com o Top 1 no meio.'],
+        ['catalogo', 'Catálogo', 'Filtros por marca e categoria, busca, ordem por preço e os produtos em arcos.'],
+        ['produto', 'Produto', 'Fotos, tamanho, quantidade e o botão que leva o pedido pronto para o WhatsApp.'],
+        ['revistas', 'Revistas', 'As revistas do ciclo de cada marca para folhear ou baixar.'],
+        ['admin', 'Painel da Georgia', 'Lista de produtos com estoque e o botão de ativo direto na linha.'],
+        ['editor', 'Editar produto', 'Nome, marca, preços, tamanhos, estoque, fotos e selo num formulário só.']
+      ],
+      phone: [
+        ['inicio', 'Início', 'Destaques que deslizam para o lado e a barra de navegação embaixo.'],
+        ['catalogo', 'Catálogo', 'Busca, filtros em linha e grade em duas colunas.'],
+        ['produto', 'Produto', 'A ficha sobe da base da tela, com o botão Pedir sempre à mão.'],
+        ['revistas', 'Revistas', 'Capas grandes com os botões Ver e Baixar.'],
+        ['admin', 'Painel da Georgia', 'Cadastro de produtos pensado para o celular.'],
+        ['editor', 'Editar produto', 'Campos grandes e o Salvar fixo no rodapé.']
+      ]
+    },
     pedali: {
       name: 'Pedali Açaí', eyebrow: 'Case · Site', category: 'Webdesign', webFirst: true,
       who: 'Pedala que o açaí tá no ponto.',
@@ -364,6 +388,12 @@ window.SITE = {
     }
   },
   projects: [
+    {
+      id: 'georgia', added: '2026-11-30', photo: 'apps/georgia/icon', photoLogo: true, page: 'app.html?a=georgia',
+      name: 'Georgia G Beauty', role: 'Site-catálogo de perfumaria', category: 'Webdesign', featured: false,
+      summary: 'Webdesign e desenvolvimento do site da Georgia G Beauty, revendedora Natura, O Boticário e Avon em Recife: catálogo com filtros, pedido pronto pelo WhatsApp, revistas do ciclo e um painel para ela cadastrar os produtos.',
+      tags: ['Webdesign', 'Front-end', 'Site'], slides: ['apps/georgia/cover']
+    },
     {
       id: 'pedali', added: '2026-11-29', photo: 'apps/pedali/icon', photoLogo: true, page: 'app.html?a=pedali',
       name: 'Pedali Açaí', role: 'Site de açaiteria', category: 'Webdesign', featured: false,
