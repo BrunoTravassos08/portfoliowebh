@@ -44,25 +44,25 @@ window.SITE = {
     georgia: {
       name: 'Georgia G Beauty', eyebrow: 'Case · Site e painel', category: 'Webdesign', webFirst: true,
       who: 'Realçando a beleza que existe em você.',
-      lede: 'Site-catálogo para a <strong>Georgia G Beauty</strong>, revendedora de perfumes Natura e O Boticário e lingerie Avon em Recife. Meu trabalho foi o <strong>webdesign e o desenvolvimento do site</strong>, com um <strong>painel para ela mesma cuidar dos produtos</strong>.<br><br>O tom é de perfumaria: rosa-pó, dourado do logo, um vinho profundo nos botões e uma serifa clássica nos títulos. No topo, os três perfumes em destaque aparecem em <strong>arcos que acompanham o mouse</strong>, com o do meio marcado como Top 1. A cliente filtra o catálogo por marca e categoria, busca e ordena por preço, abre a <strong>ficha de cada produto</strong> com fotos, tamanhos e quantidade e toca em <strong>Pedir pelo WhatsApp</strong>, com a mensagem já escrita. Sem cadastro e sem carrinho. Tem ainda uma página de <strong>Revistas</strong> do ciclo para ver ou baixar em PDF.<br><br>No <strong>painel da administradora</strong>, a Georgia cadastra e edita produtos, preços, tamanhos, estoque e fotos, escolhe os destaques do topo, sobe as revistas e troca a faixa de campanha, tudo sem mexer em código.<br><br><em>O logo da G Beauty não é de minha autoria. Meu crédito neste projeto é o site e o painel.</em>',
-      facts: [['Cliente', 'Georgia G Beauty · Recife/PE'], ['Meu papel', 'Webdesign e desenvolvimento do site e do painel'], ['Identidade visual', 'Logo da própria marca, não feito por mim'], ['Entregas', 'Página inicial com destaques, catálogo com filtros e busca, ficha do produto com pedido pelo WhatsApp, página de revistas, painel para cadastrar produtos, versão para celular'], ['Ano', '2026']],
+      lede: 'Site-catálogo para a <strong>Georgia G Beauty</strong>, revendedora de perfumes Natura e O Boticário e lingerie Avon em Recife. Meu trabalho foi o <strong>webdesign e o desenvolvimento do site</strong>, com um <strong>painel para ela mesma cuidar dos produtos</strong>.<br><br>O tom é de perfumaria: rosa-pó, dourado do logo, um vinho profundo nos botões e uma serifa clássica nos títulos. No topo, os três perfumes em destaque aparecem em <strong>arcos que acompanham o mouse</strong>, com o do meio marcado como Top 1. A cliente filtra o catálogo por marca e categoria, busca e ordena por preço, abre a <strong>ficha de cada produto</strong> com fotos, tamanhos e quantidade e monta uma <strong>sacola</strong> com vários produtos. No fim, um toque em <strong>Enviar pedido pelo WhatsApp</strong> manda a mensagem pronta, com itens, quantidades e total, sem cadastro. O estoque aparece em cada produto, e quando algo esgota o botão vira <strong>Avise-me quando chegar</strong>. Tem ainda uma página de <strong>Revistas</strong> do ciclo para ver ou baixar em PDF, e o Instagram dela no rodapé.<br><br>No <strong>painel da administradora</strong>, a Georgia cadastra e edita produtos, preços, tamanhos, estoque e fotos, escolhe os destaques do topo, sobe as revistas e troca a faixa de campanha, tudo sem mexer em código. Na aba <strong>Pedidos</strong>, protegida por senha, ela cola a mensagem do WhatsApp e o pedido se preenche sozinho, dá baixa no estoque e acompanha o mês: quanto vendeu, quanto falta receber, o que falta entregar e os mais vendidos.<br><br><em>O logo da G Beauty não é de minha autoria. Meu crédito neste projeto é o site e o painel.</em>',
+      facts: [['Cliente', 'Georgia G Beauty · Recife/PE'], ['Meu papel', 'Webdesign e desenvolvimento do site e do painel'], ['Identidade visual', 'Logo da própria marca, não feito por mim'], ['Entregas', 'Página inicial com destaques, catálogo com filtros e busca, ficha do produto com estoque e avise-me, sacola com pedido pelo WhatsApp, página de revistas, painel para cadastrar produtos, controle de pedidos com senha, versão para celular'], ['Ano', '2026']],
       bg: '#2E1426', accent: '#B48A44', status: '#ffffff',
       webLabel: 'Site', webTitle: 'O site no <em>computador.</em>', phoneTitle: 'O site no <em>celular.</em>',
       web: [
         ['inicio', 'Início', 'Logo, chamada e os três perfumes em destaque, com o Top 1 no meio.'],
         ['catalogo', 'Catálogo', 'Filtros por marca e categoria, busca, ordem por preço e os produtos em arcos.'],
-        ['produto', 'Produto', 'Fotos, tamanho, quantidade e o botão que leva o pedido pronto para o WhatsApp.'],
-        ['revistas', 'Revistas', 'As revistas do ciclo de cada marca para folhear ou baixar.'],
+        ['produto', 'Produto', 'Fotos, tamanho, estoque, quantidade e os botões de adicionar à sacola ou pedir só este.'],
+        ['sacola', 'Sacola', 'Os produtos escolhidos, as quantidades, o total e o pedido pronto para o WhatsApp.'],
         ['admin', 'Painel da Georgia', 'Lista de produtos com estoque e o botão de ativo direto na linha.'],
-        ['editor', 'Editar produto', 'Nome, marca, preços, tamanhos, estoque, fotos e selo num formulário só.']
+        ['pedidos', 'Pedidos', 'Vendas do mês, o que falta receber e entregar, os mais vendidos e a situação de cada pedido.']
       ],
       phone: [
         ['inicio', 'Início', 'Destaques que deslizam para o lado e a barra de navegação embaixo.'],
         ['catalogo', 'Catálogo', 'Busca, filtros em linha e grade em duas colunas.'],
-        ['produto', 'Produto', 'A ficha sobe da base da tela, com o botão Pedir sempre à mão.'],
-        ['revistas', 'Revistas', 'Capas grandes com os botões Ver e Baixar.'],
+        ['produto', 'Produto', 'A ficha sobe da base da tela, com Adicionar e Pedir sempre à mão.'],
+        ['sacola', 'Sacola', 'A sacola abre de lado, com o total e o botão verde do WhatsApp.'],
         ['admin', 'Painel da Georgia', 'Cadastro de produtos pensado para o celular.'],
-        ['editor', 'Editar produto', 'Campos grandes e o Salvar fixo no rodapé.']
+        ['pedidos', 'Pedidos', 'O resumo do mês em cartões e os pedidos logo abaixo.']
       ]
     },
     pedali: {
@@ -393,7 +393,7 @@ window.SITE = {
     {
       id: 'georgia', added: '2026-11-30', photo: 'apps/georgia/icon', photoLogo: true, page: 'app.html?a=georgia',
       name: 'Georgia G Beauty', role: 'Site-catálogo de perfumaria', category: 'Webdesign', featured: false,
-      summary: 'Webdesign e desenvolvimento do site da Georgia G Beauty, revendedora Natura, O Boticário e Avon em Recife: catálogo com filtros, pedido pronto pelo WhatsApp, revistas do ciclo e um painel para ela cadastrar os produtos. O logo é da própria marca, não meu.',
+      summary: 'Webdesign e desenvolvimento do site da Georgia G Beauty, revendedora Natura, O Boticário e Avon em Recife: catálogo com filtros, sacola com pedido pronto pelo WhatsApp, avise-me nos esgotados, revistas do ciclo e um painel para ela cadastrar produtos e controlar os pedidos. O logo é da própria marca, não meu.',
       tags: ['Webdesign', 'Front-end', 'Site'], slides: ['apps/georgia/cover']
     },
     {
