@@ -250,8 +250,14 @@ footer .bar span:nth-child(2) { text-align: center; }
 .edu-card { display: grid; grid-template-columns: clamp(104px, 10vw, 148px) minmax(0, 1fr); gap: clamp(20px, 2.4vw, 36px); align-items: start; padding: 28px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .edu-logo { width: 100%; aspect-ratio: 1; border: 1px solid var(--line); border-radius: 6px; display: grid; place-items: center; position: relative; transition: background .35s var(--ease), border-color .35s var(--ease); }
 .edu-logo::before { content: ""; width: 76%; aspect-ratio: 1; background: currentColor; -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; transition: transform .6s var(--ease), background .35s var(--ease); }
-.edu-card:hover .edu-logo { background: var(--fg); border-color: var(--fg); }
-.edu-card:hover .edu-logo::before { background: var(--bg); transform: rotate(30deg); }
+.edu-logo { color: inherit; text-decoration: none; overflow: hidden; }
+.edu-logo span { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--bg); opacity: 0; transform: translateY(6px); transition: opacity .3s var(--ease), transform .3s var(--ease); }
+.edu-logo:hover span, .edu-logo:focus-visible span { opacity: 1; transform: none; }
+.edu-card .edu-logo.edu-logo:hover::before, .edu-card .edu-logo.edu-logo:focus-visible::before { transform: translateY(-11px) rotate(30deg) scale(.74); }
+@media (hover: none) { .edu-logo span { opacity: 1; transform: none; color: var(--mute); bottom: 4px; font-size: 9px; } .edu-logo::before { transform: translateY(-6px) scale(.84); } }
+.edu-logo:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+.edu-card:hover .edu-logo, .edu-logo:focus-visible { background: var(--fg); border-color: var(--fg); }
+.edu-card:hover .edu-logo::before, .edu-logo:focus-visible::before { background: var(--bg); transform: rotate(30deg); }
 .edu-info { display: flex; flex-direction: column; min-width: 0; align-self: stretch; }
 .edu h3 { margin: 4px 0 10px; font-size: clamp(24px, 2.4vw, 32px); font-weight: 500; letter-spacing: -.04em; line-height: 1; }
 .edu-deg { margin: 0; color: var(--mute); font-size: 15px; line-height: 1.4; }
