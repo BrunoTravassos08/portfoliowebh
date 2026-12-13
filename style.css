@@ -245,6 +245,18 @@ footer .bar span:nth-child(2) { text-align: center; }
 }
 /* languages (sobre) */
 .about-side { display: grid; gap: clamp(36px, 4vw, 56px); min-width: 0; }
+.about > div:last-child { align-self: stretch; display: flex; flex-direction: column; }
+.edu { margin-top: auto; padding-top: clamp(36px, 4vw, 56px); }
+.edu-card { display: grid; grid-template-columns: clamp(104px, 10vw, 148px) minmax(0, 1fr); gap: clamp(20px, 2.4vw, 36px); align-items: start; padding: 28px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.edu-logo { width: 100%; aspect-ratio: 1; border: 1px solid var(--line); border-radius: 6px; display: grid; place-items: center; position: relative; transition: background .35s var(--ease), border-color .35s var(--ease); }
+.edu-logo::before { content: ""; width: 76%; aspect-ratio: 1; background: currentColor; -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; transition: transform .6s var(--ease), background .35s var(--ease); }
+.edu-card:hover .edu-logo { background: var(--fg); border-color: var(--fg); }
+.edu-card:hover .edu-logo::before { background: var(--bg); transform: rotate(30deg); }
+.edu-info { display: flex; flex-direction: column; min-width: 0; align-self: stretch; }
+.edu h3 { margin: 4px 0 10px; font-size: clamp(24px, 2.4vw, 32px); font-weight: 500; letter-spacing: -.04em; line-height: 1; }
+.edu-deg { margin: 0; color: var(--mute); font-size: 15px; line-height: 1.4; }
+.edu-meta { margin-top: auto; padding-top: 18px; display: flex; justify-content: space-between; gap: 16px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+.edu-meta span:first-child { color: var(--fg); }
 .langs ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .lang { padding: 22px 0 20px; border-bottom: 1px solid var(--line); }
 .lang-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 18px; }
@@ -346,6 +358,11 @@ footer .bar span:nth-child(2) { text-align: center; }
   .photo { max-width: 460px; }
   .about-side { display: contents; }
   .langs { max-width: 560px; order: 2; }
+  .edu { max-width: 560px; padding-top: 48px; }
+  .edu-card { grid-template-columns: 84px minmax(0, 1fr); gap: 18px; padding: 22px 0; }
+  .edu h3 { font-size: 24px; margin-top: 0; }
+  .edu-deg { font-size: 14px; }
+  .edu-meta { flex-wrap: wrap; gap: 4px 16px; padding-top: 12px; font-size: 12px; }
   .page-head { padding-top: 110px; }
   .contacts a, .contacts .off, .contacts .copyrow { grid-template-columns: minmax(0, 1fr) 48px; }
   .contacts .v { grid-column: 1; grid-row: 2; text-align: left; }
