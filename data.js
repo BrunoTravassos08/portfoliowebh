@@ -225,7 +225,7 @@ window.SITE = {
       facts: [['Cliente', 'Projeto próprio'], ['Plataformas', 'App Android, Windows (PC) e tablet'], ['Entregas', 'Conceito e interface HUD, núcleo animado, configuração inicial em 4 passos, conexão com ChatGPT, Gemini ou Claude, comando de voz com palavra de ativação, briefing diário, cartões animados (placar, gráfico, clima, agenda, tradução), ferramentas de PDF, controle de gasto com a IA'], ['Ano', '2026']],
       actions: [['Baixar para Android (APK)', 'https://github.com/BrunoTravassos08/atlas-assistente/releases/latest/download/Atlas.apk', 'download'], ['Baixar para Windows (PC)', 'https://github.com/BrunoTravassos08/atlas-assistente/releases/latest/download/Atlas-Setup.exe', 'download']],
       actionsNote: 'Sempre a versão mais recente. No Android, permita "instalar apps desconhecidos" ao abrir o APK. No Windows 10 ou 11, se aparecer "O Windows protegeu o computador", clique em Mais informações › Executar assim mesmo. O app pede a sua chave do ChatGPT, Gemini ou Claude.',
-      stack: [['ChatGPT', 'img/tools/chatgpt.webp'], ['Gemini', 'img/tools/gemini.webp'], ['Claude', 'img/tools/claude.webp'], ['Google', 'img/tools/google.webp'], ['Spotify', 'img/tools/spotify.webp'], ['YouTube Music', 'img/tools/youtube-music.webp'], ['Instagram', 'img/tools/instagram.webp'], ['Android', 'img/tools/android.webp'], ['PDF', 'img/tools/pdf.webp']],
+      stack: [['ChatGPT', 'var(--t-chatgpt)'], ['Gemini', 'var(--t-gemini)'], ['Claude', 'var(--t-claude)'], ['Google', 'var(--t-google)'], ['Spotify', 'var(--t-spotify)'], ['YouTube Music', 'var(--t-youtube-music)'], ['Instagram', 'var(--t-instagram)'], ['Android', 'var(--t-android)'], ['PDF', 'var(--t-pdf)']],
       bg: '#040914', accent: '#43d9ff', status: '#040914', addr: 'Atlas · tela larga',
       webLabel: 'Tela larga', webTitle: 'No tablet e na <em>tela larga.</em>',
       phone: [
@@ -583,7 +583,8 @@ window.SITE = {
       featured: false,
       summary: 'Perfil institucional para um especialista em segurança da informação. Tipografia monoespaçada, verde de terminal e vermelho de alerta, computadores retrô e referências da cultura hacker em carrosséis que explicam ataques reais de um jeito que qualquer pessoa entende.',
       tags: ['Social media', 'Perfil institucional', 'Carrosséis'],
-      slides: ['gr1', 'gr2', 'gr3', 'gr4', 'gr5', 'gr6']
+      home: ['gr1', 'gr2', 'gr3', 'gr4', 'gr5', 'gr6'],
+      slides: ['gr1', 'gr2', 'gr3', 'gr4', 'gr5', 'gr94-1', 'gr94-2', 'gr94-3', 'gr94-4', 'gr94-5', 'gr94-6', 'gr94-7', 'gr94-8', 'gr93-1', 'gr93-2', 'gr93-3', 'gr93-4', 'gr93-5', 'gr93-6', 'gr93-7', 'gr93-8', 'gr92-1', 'gr92-2', 'gr92-3', 'gr92-4', 'gr92-5', 'gr92-6', 'gr92-7', 'gr92-8', 'gr91-1', 'gr91-2', 'gr91-3', 'gr91-4', 'gr91-5', 'gr91-6', 'gr91-7', 'gr91-8', 'gr90-1', 'gr90-2', 'gr90-3', 'gr90-4', 'gr90-5', 'gr90-6', 'gr90-7', 'gr90-8', 'gr6']
     },
     {
       id: 'natalia-pasin', added: '2026-10-23',
