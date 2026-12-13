@@ -6,6 +6,14 @@
 (() => {
   const LIB = [
     {
+      id: 'motion', name: 'Motion Design', client: 'Showreel',
+      desc: 'Tipografia cinética, formas 3D e loops gráficos: o ritmo, a forma e o fluxo do meu trabalho de motion design reunidos em poucos segundos.',
+      link: 'sobre.html#contato', linkText: 'Quero um motion assim',
+      items: [
+        { id: 'showreel-motion', added: '2026-12-13T05:55', name: 'Showreel · Motion Design', note: 'Ritmo, forma e fluxo · 16:9', time: '0:15', src: 'videos/showreel-motion.mp4', poster: 'videos/showreel-motion.webp' }
+      ]
+    },
+    {
       id: 'comerciais', name: 'Comerciais', client: 'Motion graphics',
       desc: 'Comerciais curtos em motion graphics: produto em cena, tipografia 3D, luz e ritmo de trailer, fechando com a chamada para ação.',
       link: 'sobre.html#contato', linkText: 'Quero um comercial assim',
