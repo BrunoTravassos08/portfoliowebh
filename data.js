@@ -584,6 +584,14 @@ window.SITE = {
       summary: 'Perfil institucional para um especialista em segurança da informação. Tipografia monoespaçada, verde de terminal e vermelho de alerta, computadores retrô e referências da cultura hacker em carrosséis que explicam ataques reais de um jeito que qualquer pessoa entende.',
       tags: ['Social media', 'Perfil institucional', 'Carrosséis'],
       home: ['gr1', 'gr2', 'gr3', 'gr4', 'gr5', 'gr6'],
+      // título de cada post na ficha do case (slides grNN-1..8 = um post)
+      posts: {
+        gr94: 'O ataque que quase parou o Natal',
+        gr93: 'O que aprender com Arkangel',
+        gr92: 'Security+ (V8) vale a pena?',
+        gr91: 'IA e a engenharia reversa automática',
+        gr90: 'Por que outubro virou o Outubro Negro'
+      },
       slides: ['gr1', 'gr2', 'gr3', 'gr4', 'gr5', 'gr94-1', 'gr94-2', 'gr94-3', 'gr94-4', 'gr94-5', 'gr94-6', 'gr94-7', 'gr94-8', 'gr93-1', 'gr93-2', 'gr93-3', 'gr93-4', 'gr93-5', 'gr93-6', 'gr93-7', 'gr93-8', 'gr92-1', 'gr92-2', 'gr92-3', 'gr92-4', 'gr92-5', 'gr92-6', 'gr92-7', 'gr92-8', 'gr91-1', 'gr91-2', 'gr91-3', 'gr91-4', 'gr91-5', 'gr91-6', 'gr91-7', 'gr91-8', 'gr90-1', 'gr90-2', 'gr90-3', 'gr90-4', 'gr90-5', 'gr90-6', 'gr90-7', 'gr90-8', 'gr6']
     },
     {

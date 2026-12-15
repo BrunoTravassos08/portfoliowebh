@@ -41,6 +41,18 @@
   }), { rootMargin: '200px' }) : null;
   const watch = root => root.querySelectorAll('video[data-auto]').forEach(v => vio ? vio.observe(v) : (v.autoplay = true));
 
+  // slides "grNN-k" formam um post (carrossel); slides soltos são a apresentação do projeto
+  const groupsOf = c => {
+    const deck = [], posts = [], by = {};
+    c.slides.forEach(s => {
+      const m = /^([a-z]+\d+)-(\d+)$/.exec(s);
+      if (!m) return deck.push(s);
+      if (!by[m[1]]) posts.push(by[m[1]] = { id: m[1], slides: [] });
+      by[m[1]].slides.push(s);
+    });
+    posts.forEach((p, i) => { p.title = (c.posts || {})[p.id] || `Post ${String(i + 1).padStart(2, '0')}`; });
+    return { deck, posts };
+  };
   /* ---------- split headline letters ---------- */
   document.querySelectorAll('[data-split]').forEach(h => {
     const txt = h.textContent.trim();
@@ -122,7 +134,7 @@
       </article>`).join('');
     featured.addEventListener('click', e => {
       const b = e.target.closest('[data-open]');
-      if (b) openLb(S.projects.find(p => p.id === b.closest('.case').dataset.id), 0);
+      if (b) openProject(S.projects.find(p => p.id === b.closest('.case').dataset.id));
     });
     featured.querySelectorAll('.case').forEach(el => { const p = S.projects.find(p => p.id === el.dataset.id); carousel(el.querySelector('.carousel'), { ...p, slides: homeSlides(p) }); });
     const total = document.getElementById('total');
@@ -227,7 +239,7 @@
           <span class="pic">
             ${p.photo ? `<img class="face${p.photoLogo ? ' logo' : ''}" src="img/${p.photo}.webp" alt="" loading="lazy">` : ''}
             <img src="img/${p.slides[0]}.webp" alt="" loading="lazy" width="1080" height="1350">
-            <span class="n">${p.page ? 'case completo' : p.slides.length + ' slides'}</span>
+            <span class="n">${p.page ? 'case completo' : (n => n ? n + (n > 1 ? ' posts' : ' post') : p.slides.length + ' slides')(groupsOf(p).posts.length)}</span>
             ${p === newest ? '<span class="new-badge"><i></i>Novo projeto</span>' : ''}
             ${p.photo ? `<span class="peek">${p.page ? 'abrir case' : 'ver capa'}</span>` : ''}
           </span>
@@ -237,7 +249,7 @@
       if (n) n.textContent = String(list.length).padStart(2, '0');
     };
     filters.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { active = b.dataset.c; render(); } });
-    grid.addEventListener('click', e => { const b = e.target.closest('button.card'); if (b) openLb(S.projects.find(p => p.id === b.dataset.id), 0); });
+    grid.addEventListener('click', e => { const b = e.target.closest('button.card'); if (b) openProject(S.projects.find(p => p.id === b.dataset.id)); });
     render();
   }
 
@@ -289,6 +301,65 @@
     lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') lbGo(1); if (e.key === 'ArrowLeft') lbGo(-1); });
     lb.addEventListener('click', e => { if (e.target.tagName === 'FIGURE') lb.close(); });
   }
+
+  /* ---------- case sheet: projetos só de posts ----------
+     Em vez de jogar todas as artes no lightbox, o case abre uma ficha: resumo, o carrossel
+     de apresentação (slides soltos) e os posts publicados como capas (slides "grNN-k" viram
+     um post). Clicar numa capa abre só aquele post no lightbox. */
+  let cs = null;
+  function openCase(c) {
+    if (!lb) return;
+    const { deck, posts } = groupsOf(c);
+    if (!cs) {
+      cs = document.createElement('dialog');
+      cs.className = 'cs'; cs.setAttribute('aria-label', 'Case do projeto');
+      document.body.appendChild(cs);
+      cs.addEventListener('click', e => {
+        if (e.target.closest('.cs-x')) return cs.close();
+        const b = e.target.closest('[data-post]');
+        if (b) { const p = cs._posts[+b.dataset.post]; openLb({ ...cs._c, name: `${cs._c.name} · ${p.title}`, slides: p.slides }, 0); }
+      });
+      cs.addEventListener('close', () => { cs.querySelectorAll('video').forEach(v => { vio && vio.unobserve(v); v.pause(); }); cs.innerHTML = ''; });
+    }
+    cs._c = c; cs._posts = posts;
+    const arts = c.slides.length, wa = S.contact && S.contact.whatsapp;
+    const stats = [deck.length && [deck.length, deck.length > 1 ? 'slides de apresentação' : 'slide de apresentação'],
+      posts.length && [posts.length, posts.length > 1 ? 'posts publicados' : 'post publicado'],
+      posts.length && [arts, 'artes no total']].filter(Boolean);
+    cs.innerHTML = `
+      <div class="cs-top"><span>BRUNO <b>TRAVASSOS</b></span><span class="cs-crumb">Case · ${esc(c.category)}</span>
+        <button class="cs-x" type="button" aria-label="Fechar o case">${icon('M6 6l12 12M18 6 6 18')}</button></div>
+      <div class="cs-in">
+        <header class="cs-head">
+          <div><span class="cs-chip">${esc(c.category)}</span><h2>${esc(c.name)}</h2><p class="cs-role">${esc(c.role)}</p></div>
+          <div><p>${esc(c.summary)}</p><div class="tags">${c.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>
+            <dl class="cs-stats">${stats.map(([n, k]) => `<div><dt>${String(n).padStart(2, '0')}</dt><dd>${k}</dd></div>`).join('')}</dl></div>
+        </header>
+        ${deck.length ? `<section class="cs-sec"><h3 class="cs-h">Apresentação <span>${posts.length ? 'o projeto em poucos slides' : 'arraste e confira'}</span></h3><div class="carousel cs-deck"></div></section>` : ''}
+        ${posts.length ? `<section class="cs-sec"><h3 class="cs-h">Posts publicados <span>clique em um post para ver o carrossel</span></h3>
+          <div class="cs-posts">${posts.map((p, i) => `
+            <button class="cs-post" type="button" data-post="${i}" aria-label="Ver o post ${esc(p.title)}, ${p.slides.length} slides">
+              <span class="cs-cover">${media(p.slides[0], esc(p.title), true)}
+                <span class="cs-multi">${icon('M8 8h12v12H8zM4 16V4h12')}${p.slides.length}</span>
+                <span class="cs-open">ver post</span></span>
+              <span class="cs-pt"><i>${String(i + 1).padStart(2, '0')}</i>${esc(p.title)}</span>
+            </button>`).join('')}</div></section>` : ''}
+        <section class="cs-end">
+          <p>O próximo projeto pode ser o seu!</p>
+          <div class="btns">
+            ${wa ? `<a class="btn solid" href="https://wa.me/${wa}?text=${encodeURIComponent('Olá, Bruno! Vi o case ' + c.name + ' no seu portfólio e quero conversar sobre um projeto.')}" target="_blank" rel="noopener">Quero um projeto assim ${icon(OUT)}</a>` : ''}
+            <button class="btn cs-x" type="button">Voltar aos projetos</button>
+          </div>
+        </section>
+      </div>`;
+    const deckHost = cs.querySelector('.cs-deck');
+    if (deckHost) carousel(deckHost, { ...c, slides: deck });
+    watch(cs);
+    cs.showModal();
+    cs.scrollTop = 0;
+  }
+  // projetos sem página própria abrem a ficha; o resto continua no lightbox
+  const openProject = c => c.page ? (location.href = c.page) : openCase(c);
 
   watch(document);
   lb && lb.addEventListener('close', () => { lbRail.querySelectorAll('video').forEach(v => { vio && vio.unobserve(v); v.pause(); }); lbRail.innerHTML = ''; });
