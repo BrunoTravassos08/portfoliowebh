@@ -7,7 +7,7 @@
     { id: 'o-suspeito', name: 'O suspeito', note: 'Edit de AWP com memes', time: '1:15', isNew: true },
     { id: 'retake-b', name: 'Retake no B', note: 'Edit de CS2 · AWP e AK', time: '0:58', isNew: true },
     { id: 'portas-meio', name: 'Portas do meio', note: 'Edit de AWP · Dust II', time: '0:46', isNew: true },
-    { id: 'kill-varada', name: '2 Kill de varada', note: 'Edit de AWP · Nuke', time: '0:22' },
+    { id: 'kill-varada', name: '2 Kill de colateral', note: 'Edit de AWP · Nuke', time: '0:22' },
     { id: 'defuse-fail', name: 'Defuse fail', note: 'Edit de CS2 · Dust II', time: '1:04' },
     { id: 'rocambolezinho', name: 'Meu rocambolezinho', note: 'Edit de CS2 · Mirage', time: '0:38' },
     { id: 'nike-007', name: 'Nike 007 xitado', note: 'Edit de AWP · Mirage', time: '1:00' },
