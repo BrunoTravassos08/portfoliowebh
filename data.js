@@ -501,12 +501,12 @@ window.SITE = {
       photo: 'foto-visio',           // monograma no card; a capa aparece ao passar o mouse
       photoLogo: true,
       name: 'Visio Fusion',
-      role: 'Agência · 5 marcas',
+      role: 'Agência · 10 marcas',
       category: 'Social media',
       featured: false,
-      summary: 'Posts criados para a agência Visio Fusion, cada cliente com o seu tom: serifa e luz natural para a arquiteta Cida Ribeiro, cor e movimento para a natação infantil da Limonta\'s, antes e depois para a Arco-Íris móveis, campanha de Natal e conteúdo útil sobre iPhone para a RS Digital e prova social para uma oficina mecânica.',
+      summary: 'Posts e stories criados para a agência Visio Fusion, dez marcas e nenhum nicho: o catálogo da Universo Embalagens, as ofertas da KN Piscinas, a luz natural da arquiteta Cida Ribeiro, a natação infantil da Limonta\'s, a importação da China da In&Out, a campanha de Natal e as aulas de iPhone da RS Digital, além da Rauzer construtora, da Loters car service, da Arco-Íris móveis e da Houlzie.',
       tags: ['Social media', 'Agência', 'Carrosséis'],
-      slides: ['vf1', 'vf2', 'vf3', 'vf4', 'vf5']
+      slides: ['vf1', 'vf2', 'vf3', 'vf4', 'vf5', 'vf6', 'vf7', 'vf8', 'vf9', 'vf10', 'vf11']
     },
     {
       id: 'deluccky', added: '2026-10-26',
