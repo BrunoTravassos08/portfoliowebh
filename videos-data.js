@@ -6,6 +6,14 @@
 (() => {
   const LIB = [
     {
+      id: 'reels', name: 'Reels', client: 'Conteúdo para Instagram',
+      desc: 'Reels gravados na rua e editados para prender a atenção: fala para a câmera, B-roll do lugar, legenda palavra por palavra, clique de câmera e flash de luz nas transições.',
+      link: 'sobre.html#contato', linkText: 'Quero um Reel assim',
+      items: [
+        { id: 'savile-row', added: '2026-12-17T04:45', name: 'Savile Row · Londres', note: 'A rua dos alfaiates · Reels 9:16', time: '0:16', src: 'videos/savile-row.mp4', poster: 'videos/savile-row.webp', ratio: '9:16' }
+      ]
+    },
+    {
       id: 'motion', name: 'Motion Design', client: 'Showreel',
       desc: 'Tipografia cinética, formas 3D e loops gráficos: o ritmo, a forma e o fluxo do meu trabalho de motion design reunidos em poucos segundos.',
       link: 'sobre.html#contato', linkText: 'Quero um motion assim',
