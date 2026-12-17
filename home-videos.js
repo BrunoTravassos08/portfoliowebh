@@ -18,7 +18,7 @@
           <time>${v.time}</time>
         </div>
         <h3>${esc(v.name)}</h3>
-        <p>${esc(v.cat.client)} · ${esc(v.note.split(" · ")[0])} · <a href="${link}">${v.case ? 'ver no case' : 'ver na videoteca'}</a></p>
+        <p>${esc(v.client || v.cat.client)} · ${esc(v.note.split(" · ")[0])} · <a href="${link}">${v.case ? 'ver no case' : 'ver na videoteca'}</a></p>
       </li>`;
   }).join('');
   const more = document.getElementById('vidMore');

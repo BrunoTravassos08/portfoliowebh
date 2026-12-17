@@ -2,6 +2,7 @@
    Para adicionar um vídeo: coloque o .mp4 e o pôster .webp em img/ e acrescente uma linha na categoria certa, com `added` = data de hoje
    ('AAAA-MM-DD' ou 'AAAA-MM-DDTHH:MM'). A ordem é automática: o vídeo mais novo vai para o primeiro lugar em todo o site, a categoria
    dele sobe para o topo e ele ganha o selo "Novo" por 14 dias. src/poster são caminhos dentro de img/ (sem "img/").
+   client: cliente do vídeo (senão vale o da categoria). case: link para o case do projeto.
    ratio: '16:9' (padrão), '4:5' ou '9:16'. silent: vídeo sem áudio. */
 (() => {
   const LIB = [
@@ -10,7 +11,7 @@
       desc: 'Reels gravados na rua e editados para prender a atenção: fala para a câmera, B-roll do lugar, legenda palavra por palavra, clique de câmera e flash de luz nas transições.',
       link: 'sobre.html#contato', linkText: 'Quero um Reel assim',
       items: [
-        { id: 'savile-row', added: '2026-12-17T04:45', name: 'Savile Row · Londres', note: 'A rua dos alfaiates · Reels 9:16', time: '0:16', src: 'videos/savile-row.mp4', poster: 'videos/savile-row.webp', ratio: '9:16' }
+        { id: 'savile-row', added: '2026-12-17T04:45', name: 'Savile Row · Londres', client: 'B&Tailor', case: 'projetos.html?p=b-tailor', note: 'A rua dos alfaiates · Reels 9:16', time: '0:16', src: 'videos/savile-row.mp4', poster: 'videos/savile-row.webp', ratio: '9:16' }
       ]
     },
     {

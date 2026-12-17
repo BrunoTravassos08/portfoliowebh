@@ -101,7 +101,7 @@
     info.innerHTML = `
       <p class="eyebrow"><span class="vt-dot"></span>${started ? 'Tocando agora' : 'Em cartaz'} · ${esc(v.cat.name)}</p>
       <h2>${esc(v.name)}</h2>
-      <p class="vt-note">${esc(v.cat.client)} · ${esc(v.note)} · ${v.time}${v.silent ? ' · sem áudio' : ''}</p>`;
+      <p class="vt-note">${esc(v.client || v.cat.client)} · ${esc(v.note)} · ${v.time}${v.silent ? ' · sem áudio' : ''}</p>`;
     ctrl.innerHTML = `
         <button type="button" class="vt-arrow" data-step="-1" aria-label="Vídeo anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button>
         <span class="vt-count"><b>${pad(i + 1)}</b> / ${pad(list.length)}</span>

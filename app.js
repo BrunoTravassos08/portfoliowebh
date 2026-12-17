@@ -360,6 +360,8 @@
   }
   // projetos sem página própria abrem a ficha; o resto continua no lightbox
   const openProject = c => c.page ? (location.href = c.page) : openCase(c);
+  // ?p=<id> abre direto a ficha do projeto (link vindo da videoteca)
+  { const qp = new URLSearchParams(location.search).get('p'); const qc = qp && S.projects.find(p => p.id === qp); if (qc) openProject(qc); }
 
   watch(document);
   lb && lb.addEventListener('close', () => { lbRail.querySelectorAll('video').forEach(v => { vio && vio.unobserve(v); v.pause(); }); lbRail.innerHTML = ''; });
