@@ -1107,7 +1107,11 @@
     }
     if (el.tagName === 'A') {
       const h = el.getAttribute('href') || '';
-      if (/^https:\/\/wa\.me\//.test(h) && /text=Ol%C3%A1/.test(h)) {
+      if (h === 'docs/curriculo-bruno-travassos.pdf') {
+        // currículo em inglês: o PDF fica só no GitHub (o artifact está no limite de arquivos)
+        el.setAttribute('href', 'https://brunotravassos08.github.io/portfoliowebh/docs/resume-bruno-travassos.pdf');
+        el.setAttribute('download', 'resume-bruno-travassos.pdf'); el.target = '_blank'; el.rel = 'noopener';
+      } else if (/^https:\/\/wa\.me\//.test(h) && /text=Ol%C3%A1/.test(h)) {
         const u = new URL(h); const t = u.searchParams.get('text') || '';
         const m = /^Olá, Bruno! Vi o case (.+) no seu portfólio e quero conversar sobre um projeto\.$/.exec(t);
         u.searchParams.set('text', m ? `Hi Bruno! I saw the ${m[1]} case on your portfolio and would like to talk about a project.` : 'Hi Bruno! I saw your portfolio and would like to talk about a project.');
