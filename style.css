@@ -556,3 +556,12 @@ a.card { text-decoration: none; }
   .cs-stats dd { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .cs[open] { animation: none; } }
+
+/* Botão de idioma PT | EN (criado pelo i18n.js no topo de todas as páginas) */
+.bar-end { display: flex; align-items: center; justify-content: flex-end; gap: 22px; justify-self: end; }
+.lang-tg { font: inherit; letter-spacing: inherit; text-transform: uppercase; color: inherit; background: none; border: 0; padding: 6px 0; margin: -6px 0; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.lang-tg span { opacity: .45; transition: opacity .3s var(--ease); }
+.lang-tg span.on { opacity: 1; font-weight: 600; }
+.lang-tg:hover span { opacity: .8; }
+.lang-tg:hover span.on { opacity: 1; }
+.lang-tg i { font-style: normal; opacity: .35; }

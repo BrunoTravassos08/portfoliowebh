@@ -1,4 +1,4 @@
-/* Biblioteca de vídeos do portfólio: usada pela página Vídeos (videos.js) e pela seção "Vídeos novos" do Início (home-videos.js).
+/* Biblioteca de vídeos do portfólio: usada pela página Vídeos (videos.js) e pela seção "Vídeos novos" do Início (o início do app.js).
    Para adicionar um vídeo: coloque o .mp4 e o pôster .webp em img/ e acrescente uma linha na categoria certa, com `added` = data de hoje
    ('AAAA-MM-DD' ou 'AAAA-MM-DDTHH:MM'). A ordem é automática: o vídeo mais novo vai para o primeiro lugar em todo o site, a categoria
    dele sobe para o topo e ele ganha o selo "Novo" por 14 dias. src/poster são caminhos dentro de img/ (sem "img/").

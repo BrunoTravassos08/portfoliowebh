@@ -1,4 +1,6 @@
 <meta charset="utf-8">
+<script>(function(){var l='pt';try{var q=new URLSearchParams(location.search).get('lang'),s=localStorage.getItem('bt-lang');if(q==='en'||q==='pt'){l=q;localStorage.setItem('bt-lang',q)}else if(s)l=s;else if(!/^pt/i.test(navigator.language||'pt'))l='en'}catch(e){}window.BT_LANG=l;if(l==='en'){var d=document.documentElement;d.lang='en';d.className+=' tr-wait';setTimeout(function(){d.classList.remove('tr-wait')},2500)}})()</script>
+<style>.tr-wait body{opacity:0}</style>
 <title>Bruno Travassos Portfólio</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAClElEQVR4nMSXO2iaURTH/+pHSFIMFkKhGZKQJxkKXRJcOwRjt5BAydAHjRkcOzqIq4t00KFCrYvddCu0oOADilUUBFsQqSgIgSpiRFDrA3vubZWkUWPi4/vB5Z778J6/937nPgRcYnV1VTEzM/Om3W4rqfhYIpE8wBig8XKUxWi8b/V6/W0mk7notEk6xvr6ulomk70ncwmT5bzVamlSqdTnroCNjQ2VVCr9gilCIp4yEZLl5eX7s7OzP6juIabLeaVSeSTQmr8UwTljif74C4GmXgmRYL4FykUTwHwzASsQjxUpREbo16DRaK6UKWyQy+WQzWYRj8fZ5oKDgwNsbm5iGMxmc896ydbWVrtXQzAYRD8KhQJ0Oh1OT0+hVqsxDNvb2z3rhUE/cjqdMJlMfzsKAtuwsLe3B61WC4PBAJ/Ph3A43O2/s7MDuVzO7Wg0ymftJgQMSbPZRCKR4GltbQ0qlQp2ux0Wi6Xbx+FwYHd3l9tMZKlUunHcoQVchuL3Sj4KtxLAHB4eHmJ/fx9utxvlchmjMlDA8fExT/9js9l4GgcDBeTzeR52Hebn50FRw7/+xcVFGI1GTFSA3+/vRkGHubk5nJ2d4eTkBJFIBB6PB6Nw66+oWq3CarVyW6kc/Ri5UxQsLCzwnIXmRAXQHe5anUKhgF6v5zZbgokKODo64qkXXq935PUfKGBQmCWTSQQCgWv1LpcLoVCI27VaDcPQ9zCaFqLfB6R0rv+CSDDfbAZiEI+Y+AIajcY7mooLTBnmk/mW0kMxQxvOa0wZEvCK+ZaxAt3xErTDhem8f0JFOSYLe5w+o3fhJ1aQdWqLxeJPus99oBdyndT9ZkJoZu5hDPx7nn+l8T7S8/x5Op3+3mn7AwAA///GYFz8AAAABklEQVQDAEvh9V63T2fOAAAAAElFTkSuQmCC" type="image/png" sizes="32x32">
@@ -7,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=20261215a">
+<link rel="stylesheet" href="style.css?v=20261220a">
 <link rel="stylesheet" href="tools.css?v=20261213b">
 <canvas id="stage" aria-hidden="true"></canvas>
 <div class="cursor" aria-hidden="true"><span>arraste</span></div>
@@ -52,7 +54,7 @@
       </div>
       <p class="hint"><span class="on-fine">Passe o mouse para uma prévia, clique para assistir com som</span><span class="on-touch">Toque para assistir com som</span></p>
     </div>
-    <ul class="vid-list"><!-- preenchida por home-videos.js com os 4 vídeos mais novos de videos-data.js --></ul>
+    <ul class="vid-list"><!-- preenchida pelo início do app.js com os 4 vídeos mais novos de videos-data.js --></ul>
     <div class="more">
       <p id="vidMore">Mais vídeos na videoteca</p>
       <a class="btn solid magnet" href="videos.html">Ver todos os vídeos <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 19 19 5M9 5h10v10"/></svg></a>
@@ -178,5 +180,5 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 <script src="data.js?v=20261216a" defer></script>
 <script src="videos-data.js?v=20261217b" defer></script>
-<script src="home-videos.js?v=20261217a" defer></script>
-<script src="app.js?v=20261217a" defer></script>
+<script src="i18n.js?v=20261220a" defer></script>
+<script src="app.js?v=20261220a" defer></script>
