@@ -19,6 +19,7 @@
       desc: 'Tipografia cinética, formas 3D e loops gráficos: o ritmo, a forma e o fluxo do meu trabalho de motion design reunidos em poucos segundos.',
       link: 'sobre.html#contato', linkText: 'Quero um motion assim',
       items: [
+        { id: '12-marcas', added: '2026-12-22T21:07', name: '12 marcas. 1 designer.', client: 'Bruno Travassos', note: 'Os logos do portfólio em movimento · motion ad 9:16', time: '0:29', src: 'videos/12-marcas.mp4', poster: 'videos/12-marcas.webp', ratio: '9:16' },
         { id: 'showreel-motion', added: '2026-12-13T05:55', name: 'Showreel · Motion Design', note: 'Ritmo, forma e fluxo · 16:9', time: '0:15', src: 'videos/showreel-motion.mp4', poster: 'videos/showreel-motion.webp' }
       ]
     },
