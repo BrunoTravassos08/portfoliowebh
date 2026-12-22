@@ -68,13 +68,16 @@ window.SITE = {
     reborn: {
       name: 'Reborn Tank', eyebrow: 'Case · Site', category: 'Webdesign', webFirst: true,
       who: 'O clássico da artilharia está de volta.',
-      lede: 'Site de download do <strong>Reborn Tank</strong>, servidor de DDTank que traz de volta o jogo de artilharia por turnos: mirar, calcular o ângulo e a força do vento e disparar. Meu trabalho foi o <strong>webdesign e o desenvolvimento da página</strong>, feita para levar o jogador do anúncio ao jogo instalado no menor número de cliques.<br><br>O visual puxa o clima do próprio jogo: fundo marrom de madeira queimada, botões amarelos com volume que afundam no clique, títulos arredondados e os personagens <strong>flutuando</strong> em volta do logo. São três caminhos de download, <strong>Android (APK), Windows e macOS</strong>, cada um com o seu launcher, e um <strong>passo a passo de instalação</strong> para cada sistema, incluindo os avisos que o Windows e o Android mostram. No celular, a página reconhece o aparelho e coloca o <strong>Android em destaque</strong>, com um botão de baixar fixo no rodapé e o passo a passo em sanfona.<br><br><em>Os personagens são do jogo original.</em>',
-      facts: [['Cliente', 'Reborn Tank · servidor de DDTank'], ['Meu papel', 'Webdesign e desenvolvimento do site'], ['Entregas', 'Página de download com Android, Windows e macOS, passo a passo de instalação por sistema, destaque automático do aparelho no celular, versão para celular'], ['Ano', '2026']],
+      lede: 'Site de download do <strong>Reborn Tank</strong>, servidor de DDTank que traz de volta o jogo de artilharia por turnos: mirar, calcular o ângulo e a força do vento e disparar. Meu trabalho foi o <strong>webdesign e o desenvolvimento da página</strong>, feita para levar o jogador do anúncio ao jogo instalado no menor número de cliques, e o <strong>design do launcher</strong> para computador.<br><br>O visual puxa o clima do próprio jogo: fundo marrom de madeira queimada, botões amarelos com volume que afundam no clique, títulos arredondados e os personagens <strong>flutuando</strong> em volta do logo. São três caminhos de download, <strong>Android (APK), Windows e macOS</strong>, cada um com o seu launcher, e um <strong>passo a passo de instalação</strong> para cada sistema, incluindo os avisos que o Windows e o Android mostram. No celular, a página reconhece o aparelho e coloca o <strong>Android em destaque</strong>, com um botão de baixar fixo no rodapé e o passo a passo em sanfona.<br><br>Depois de instalado, quem abre o jogo no computador cai no <strong>launcher</strong>: a arte do evento da vez de um lado e, do outro, as abas <strong>Entrar, Criar conta e Contas salvas</strong> penduradas numa faixa de grama, com status do servidor, verificar atualização e limpar cache no rodapé.<br><br><em>Os personagens são do jogo original.</em>',
+      facts: [['Cliente', 'Reborn Tank · servidor de DDTank'], ['Meu papel', 'Webdesign e desenvolvimento do site, design do launcher'], ['Entregas', 'Página de download com Android, Windows e macOS, passo a passo de instalação por sistema, destaque automático do aparelho no celular, versão para celular, launcher para PC com login, cadastro e contas salvas'], ['Ano', '2026']],
       bg: '#1A0D07', accent: '#FFC21A', status: '#ffffff',
-      webLabel: 'Site', webTitle: 'O site no <em>computador.</em>', phoneTitle: 'O site no <em>celular.</em>',
+      webLabel: 'Site e launcher', webTitle: 'O site e o launcher no <em>computador.</em>', phoneTitle: 'O site no <em>celular.</em>',
       web: [
         ['inicio', 'Início', 'Logo com os personagens flutuando, a chamada do jogo e os três downloads lado a lado.'],
-        ['instalar', 'Como instalar', 'Passo a passo para Android, Windows e macOS, com os avisos de cada sistema.']
+        ['instalar', 'Como instalar', 'Passo a passo para Android, Windows e macOS, com os avisos de cada sistema.'],
+        ['launcher-entrar', 'Launcher · Entrar', 'O launcher do PC: arte do evento em destaque à esquerda e o login com abas penduradas na grama.'],
+        ['launcher-criar', 'Launcher · Criar conta', 'Cadastro em uma tela só, sem sair do launcher.'],
+        ['launcher-contas', 'Launcher · Contas salvas', 'Quem joga com mais de uma conta escolhe e entra direto. No rodapé, status do servidor, atualização e limpar cache.']
       ],
       phone: [
         ['inicio', 'Início', 'Logo, personagens e o Android já em destaque como o seu aparelho.'],
@@ -409,8 +412,8 @@ window.SITE = {
   projects: [
     {
       id: 'reborn', added: '2026-12-22', photo: 'apps/reborn/icon', photoLogo: true, page: 'app.html?a=reborn',
-      name: 'Reborn Tank', role: 'Site de download de jogo', category: 'Webdesign', featured: false,
-      summary: 'Webdesign e desenvolvimento do site do Reborn Tank, servidor de DDTank: downloads para Android, Windows e macOS, passo a passo de instalação por sistema e, no celular, o aparelho do jogador já em destaque.',
+      name: 'Reborn Tank', role: 'Site de download e launcher de jogo', category: 'Webdesign', featured: false,
+      summary: 'Webdesign e desenvolvimento do site do Reborn Tank, servidor de DDTank: downloads para Android, Windows e macOS, passo a passo de instalação por sistema e, no celular, o aparelho do jogador já em destaque. Inclui o design do launcher para PC.',
       tags: ['Webdesign', 'Front-end', 'Site'], slides: ['apps/reborn/cover']
     },
     {
