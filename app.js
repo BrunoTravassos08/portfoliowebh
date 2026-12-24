@@ -1,3 +1,21 @@
+/* ---------- Versão do Claude (artifact): Projetos e cases abrem no GitHub Pages ----------
+   O artifact aceita no máximo 511 arquivos, então lá ficam só Início, Sobre e Vídeos. As páginas abaixo e as imagens
+   que só elas usam existem apenas no repositório. No próprio GitHub Pages (e em localhost) nada disto age. */
+const BT_LITE = !/(^|\.)github\.io$|^localhost$|^127\.|^$/.test(location.hostname);
+if (BT_LITE) {
+  const PAGES = 'https://brunotravassos08.github.io/portfoliowebh/';
+  const fix = a => {
+    const h = a.getAttribute('href') || '';
+    if (!/^(projetos|app|blocko|deluccky)\.html(?=[?#]|$)/.test(h)) return;
+    const u = new URL(h, PAGES);
+    if (window.BT_LANG && !u.searchParams.has('lang')) u.searchParams.set('lang', window.BT_LANG);
+    a.href = u.href; a.target = '_blank'; a.rel = 'noopener';
+  };
+  const fixAll = n => { if (n.matches('a[href]')) fix(n); n.querySelectorAll('a[href]').forEach(fix); };
+  fixAll(document.documentElement);
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => n.nodeType === 1 && fixAll(n)))).observe(document.documentElement, { childList: true, subtree: true });
+}
+
 /* ---------- Início · "Vídeos novos": os 4 vídeos mais novos da videoteca (videos-data.js); roda antes do resto, que cuida da prévia e do play ---------- */
 (() => {
   const list = document.querySelector('#videos .vid-list');
@@ -148,7 +166,9 @@
             <h3>${esc(p.name)}<small>${esc(p.role)}</small></h3>
             ${p.page
               ? `<a class="btn case-link magnet" href="${p.page}">Ver case completo ${icon(OUT)}</a>`
-              : `<button class="btn case-link magnet" type="button" data-open>Ver projeto ${icon(OUT)}</button>`}
+              : BT_LITE
+                ? `<a class="btn case-link magnet" href="projetos.html?p=${p.id}">Ver projeto ${icon(OUT)}</a>`
+                : `<button class="btn case-link magnet" type="button" data-open>Ver projeto ${icon(OUT)}</button>`}
           </div>
           <div>
             <p>${esc(p.summary)}</p>
