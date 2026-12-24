@@ -46,6 +46,9 @@
 
 @media (max-width: 860px) {
   .ap-rail { grid-auto-columns: min(72vw, 300px); }
+  /* no celular o ícone vai acima do nome: lado a lado, nomes compridos passavam da largura da tela */
+  .ap-title { flex-direction: column-reverse; align-items: flex-start; gap: 22px; }
+  .ap-title h1 { font-size: max(13vw, min(15.5vw, 60px)); }
 }
 @media (prefers-reduced-motion: reduce) { .ap-icon { animation: none; } }
 

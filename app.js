@@ -96,6 +96,87 @@ if (BT_LITE) {
     posts.forEach((p, i) => { p.title = (c.posts || {})[p.id] || `Post ${String(i + 1).padStart(2, '0')}`; });
     return { deck, posts };
   };
+  /* ---------- WhatsApp a um toque: "Falar comigo" abre a conversa citando o último case visto ---------- */
+  const EN = window.BT_LANG === 'en';
+  const WA = '<svg class="wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 20.5l1.3-4.4A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.2c-.6 3.6 3.200 7.400 6.800 6.800l.4-1.700-2-1-.9.9c-1.200-.5-2-1.300-2.500-2.500l.9-.9-1-2z" fill="currentColor" stroke="none"/></svg>';
+  const waLink = pt => `https://wa.me/${S.contact.whatsapp}?text=${encodeURIComponent(pt)}`;
+  const lastSeen = {
+    get() { try { return S.projects.find(p => p.id === sessionStorage.getItem('bt-last')); } catch (e) {} },
+    set(p) { try { sessionStorage.setItem('bt-last', p.id); } catch (e) {} setTalk(p); }
+  };
+  // case aberto nesta página (app.html?a=, blocko.html, deluccky.html)
+  const here = (() => {
+    const f = location.pathname.split('/').pop();
+    if (f === 'app.html') { const a = new URLSearchParams(location.search).get('a'); return S.projects.find(p => p.id === ((S.apps || {})[a] ? a : Object.keys(S.apps || {})[0])); }
+    return f && S.projects.find(p => p.page === f);
+  })();
+  const talk = S.contact.whatsapp ? [...document.querySelectorAll('.cta .btns a.solid, [data-talk]')] : [];
+  function setTalk(p) {
+    talk.forEach(a => {
+      a.href = waLink(p ? `Olá, Bruno! Vi o case ${p.name} no seu portfólio e quero conversar sobre um projeto.` : 'Olá, Bruno! Vi seu portfólio e quero conversar sobre um projeto.');
+      a.target = '_blank'; a.rel = 'noopener';
+      const ic = a.querySelector('svg:not(.wa)'); if (ic) ic.outerHTML = WA;
+    });
+  }
+  if (here) lastSeen.set(here); else setTalk(lastSeen.get());
+  addEventListener('pageshow', e => { if (e.persisted) here ? lastSeen.set(here) : setTalk(lastSeen.get()); });
+  // videoteca: "Quero um Reel assim" também abre a conversa, já dizendo o que a pessoa quer
+  if (S.contact.whatsapp) document.querySelectorAll('.vt-lib a[href^="sobre.html"][href$="#contato"]').forEach(a => {
+    const t = a.textContent.replace(/[→\s]+$/, '').trim();
+    a.href = waLink(EN ? `Hi Bruno! I saw your videos on your portfolio. ${t}.` : `Oi, Bruno! Vi seus vídeos no portfólio. ${t}.`);
+    a.target = '_blank'; a.rel = 'noopener';
+  });
+
+  /* ---------- menu do celular ---------- */
+  (() => {
+    const bar = document.querySelector('header.top .bar'), links = bar ? [...bar.querySelectorAll('nav a')] : [];
+    if (!links.length || !window.HTMLDialogElement) return;
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'menu-btn'; btn.setAttribute('aria-haspopup', 'dialog');
+    btn.innerHTML = 'Menu <i aria-hidden="true"></i>';
+    (bar.querySelector('.bar-end') || bar.lastElementChild).append(btn);
+    const m = document.createElement('dialog');
+    m.className = 'mnav'; m.setAttribute('aria-label', 'Menu');
+    m.innerHTML = `<div class="bar"><a href="index.html">Bruno <b>Travassos</b></a><button type="button" class="mnav-x">Fechar ${icon('M5 5l14 14M19 5 5 19')}</button></div>
+      <nav class="mnav-links" aria-label="Páginas"></nav>
+      <div class="mnav-end">${S.contact.whatsapp ? `<a class="btn solid" data-talk href="sobre.html#contato">Falar comigo ${WA}</a>` : ''}${S.contact.instagram ? `<a class="btn" href="https://www.instagram.com/${S.contact.instagram}/" target="_blank" rel="noopener">Instagram</a>` : ''}</div>`;
+    document.body.append(m);
+    const box = m.querySelector('nav');
+    m.querySelectorAll('[data-talk]').forEach(a => talk.push(a));
+    const close = now => {
+      if (!m.open || m.classList.contains('out')) return;
+      const end = () => { m.classList.remove('out'); m.close(); };
+      if (now || reduce) return end();
+      m.classList.add('out'); setTimeout(end, 300);
+    };
+    btn.addEventListener('click', () => {
+      setTalk(here || lastSeen.get());
+      box.innerHTML = links.map((a, i) => `<a href="${esc(a.getAttribute('href'))}"${a.getAttribute('aria-current') ? ' aria-current="page"' : ''} style="--i:${i}"><span>${esc(a.textContent)}</span></a>`).join('');
+      m.classList.toggle('light', document.body.classList.contains('dark'));
+      m.showModal();
+    });
+    m.addEventListener('cancel', e => { e.preventDefault(); close(); });
+    m.addEventListener('click', e => { if (e.target.closest('.mnav-x')) close(); else if (e.target.closest('.mnav-links a')) close(true); });
+    matchMedia('(min-width: 861px)').addEventListener('change', e => e.matches && close(true));
+    addEventListener('pagehide', () => close(true));
+  })();
+
+  /* ---------- próximo projeto (fim de cada case), na ordem da página Projetos ---------- */
+  const nextOf = p => S.projects[(S.projects.indexOf(p) + 1) % S.projects.length];
+  const nextHtml = (n, inSheet) => {
+    const stay = inSheet && !n.page;
+    return `<${stay ? 'button type="button" data-next' : `a href="${n.page || 'projetos.html?p=' + n.id}"`} class="nextp-in">
+        <span class="nextp-tx"><span class="eyebrow">Próximo projeto</span><span class="nm">${esc(n.name)}</span><span class="rl">${esc(n.role)}</span><span class="go">${icon('M4 12h16M13 5l7 7-7 7')}</span></span>
+        <span class="nextp-pic"><img src="img/${n.slides[0]}.webp" alt="" loading="lazy" width="1080" height="1350"></span>
+      </${stay ? 'button' : 'a'}>`;
+  };
+  if (here) {
+    const sec = document.createElement('section');
+    sec.className = 'wrap nextp'; sec.dataset.tone = 'dark'; sec.dataset.scene = 'work';
+    sec.innerHTML = nextHtml(nextOf(here));
+    document.querySelector('main').append(sec);
+  }
+
   /* ---------- split headline letters ---------- */
   document.querySelectorAll('[data-split]').forEach(h => {
     const txt = h.textContent.trim();
@@ -327,6 +408,7 @@ if (BT_LITE) {
   const lb = document.getElementById('lb'), lbRail = document.getElementById('lbRail'), lbCount = document.getElementById('lbCount'), lbCap = document.getElementById('lbCap');
   let lbN = 0;
   function openLb(c, i) {
+    const pj = S.projects.find(p => p.id === c.id); if (pj && !here) lastSeen.set(pj);
     lbN = c.slides.length;
     lbCap.innerHTML = `<b>${esc(c.name)}</b><span>${esc(c.role)} · ${esc(c.category)}</span>`;
     lbRail.innerHTML = c.slides.map((s, k) => `<figure>${media(s, `${esc(c.name)}, slide ${k + 1}`, Math.abs(k - i) > 1)}</figure>`).join('');
@@ -361,12 +443,14 @@ if (BT_LITE) {
       document.body.appendChild(cs);
       cs.addEventListener('click', e => {
         if (e.target.closest('.cs-x')) return cs.close();
+        if (e.target.closest('[data-next]')) return openCase(nextOf(cs._c));
         const b = e.target.closest('[data-post]');
         if (b) { const p = cs._posts[+b.dataset.post]; openLb({ ...cs._c, name: `${cs._c.name} · ${p.title}`, slides: p.slides }, 0); }
       });
       cs.addEventListener('close', () => { cs.querySelectorAll('video').forEach(v => { vio && vio.unobserve(v); v.pause(); }); cs.innerHTML = ''; });
     }
-    cs._c = c; cs._posts = posts;
+    if (cs.open) cs.querySelectorAll('video').forEach(v => { vio && vio.unobserve(v); v.pause(); });
+    cs._c = c; cs._posts = posts; lastSeen.set(c);
     const arts = c.slides.length, wa = S.contact && S.contact.whatsapp;
     const stats = [deck.length && [deck.length, deck.length > 1 ? 'slides de apresentação' : 'slide de apresentação'],
       posts.length && [posts.length, posts.length > 1 ? 'posts publicados' : 'post publicado'],
@@ -396,11 +480,12 @@ if (BT_LITE) {
             <button class="btn cs-x" type="button">Voltar aos projetos</button>
           </div>
         </section>
+        <div class="nextp">${nextHtml(nextOf(c), true)}</div>
       </div>`;
     const deckHost = cs.querySelector('.cs-deck');
     if (deckHost) carousel(deckHost, { ...c, slides: deck });
     watch(cs);
-    cs.showModal();
+    if (!cs.open) cs.showModal();
     cs.scrollTop = 0;
   }
   // projetos sem página própria abrem a ficha; o resto continua no lightbox
@@ -526,10 +611,79 @@ if (BT_LITE) {
     about:    { s: [-7.4, -2.6, .6], k: [7.6, 3.4, .5] },
     contact:  { s: [8.6, -2.2, .7], k: [-8.6, 2.8, .55] },
     cta:      { s: [-5.8, .2, .75], k: [-2.6, -3.6, .45] },
-    ctaM:     { s: [6.4, .6, .8],   k: [5.6, -3.6, .55] }
+    // celular em pé: a argola fica no espaço livre perto da base
+    heroM:    { s: [9.5, 2, .7],    k: [2.7, -2.6, .95] },
+    ctaM:     { s: [8.5, .6, .8],   k: [2.7, -1.9, .8] }
+  };
+  /* As peças desviam do texto: a posição de cada seção é só o ponto de partida. A cada instante mede o texto visível
+     que fica direto sobre o fundo e procura o lugar livre mais próximo (fora da tela também vale). */
+  const main = document.querySelector('main');
+  let texts = null, stale = false, listedAt = 0;
+  main && new MutationObserver(() => { stale = true; }).observe(main, { childList: true, subtree: true });
+  const collect = () => {
+    const out = new Set(), solid = new Map();
+    // texto dentro de cartão, foto ou botão cheio já esconde o 3D que passa atrás
+    const covered = el => {
+      if (!el || el === main || el === document.body) return false;
+      if (solid.has(el)) return solid.get(el);
+      const c = getComputedStyle(el), m = /rgba?\(([^)]+)\)/.exec(c.backgroundColor), a = m ? m[1].split(',') : [];
+      const v = (a.length === 3 || +a[3] > .85) || covered(el.parentElement);
+      solid.set(el, v); return v;
+    };
+    [main, document.querySelector('footer')].forEach(r => {
+      if (!r) return;
+      const w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT);
+      let n; while ((n = w.nextNode())) {
+        if (!n.nodeValue.trim()) continue;
+        const el = n.parentElement.closest('[data-split]') || n.parentElement;
+        if (!out.has(el) && !el.closest('.marquee, script, style') && !covered(el)) out.add(el);
+      }
+    });
+    return [...out];
+  };
+  const range = document.createRange();
+  const PAD = 16;
+  const obstacles = () => {
+    if (!texts || (stale && performance.now() - listedAt > 1200)) { texts = collect(); stale = false; listedAt = performance.now(); }
+    const H = innerHeight, r = [];
+    for (const el of texts) {
+      const b = el.getBoundingClientRect();
+      if (!b.width || b.bottom < -80 || b.top > H + 80) continue;
+      range.selectNodeContents(el);
+      const t = range.getBoundingClientRect();
+      if (t.width) r.push([t.left - PAD, t.top - PAD, t.right + PAD, t.bottom + PAD]);
+    }
+    return r;
+  };
+  // meia largura e meia altura de cada peça (unidades da cena, escala 1)
+  const HALF = { s: [2.3, 3.45], k: [2.1, 2.1] };
+  const spots = []; // deslocamentos possíveis, do mais perto para o mais longe
+  for (let i = -48; i <= 48; i++) for (let j = -24; j <= 24; j++) spots.push([i, j, Math.hypot(i, j)]);
+  spots.sort((a, b) => a[2] - b[2]);
+  const free = (cx, cy, hw, hh, obs) => {
+    for (const o of obs) if (cx + hw > o[0] && cx - hw < o[2] && cy + hh > o[1] && cy - hh < o[3]) return false;
+    return true;
+  };
+  // devolve o alvo [x, y] em unidades da cena
+  const dodge = (key, bx, by, scl, obs, now) => {
+    const u = innerHeight / 7.567, W = innerWidth, H = innerHeight;
+    const px = W / 2 + bx * u, py = H / 2 - by * u, hw = HALF[key][0] * scl * u, hh = HALF[key][1] * scl * u;
+    const st = Math.max(20, W / 48), nx = now && W / 2 + now[0] * u, ny = now && H / 2 - now[1] * u;
+    let best = null, cost = Infinity;
+    for (const [i, j, d] of spots) {
+      if (d * st >= cost) break;
+      const x = px + i * st, y = py + j * st;
+      const c = d * st + (now ? .35 * Math.hypot(x - nx, y - ny) : 0);
+      if (c < cost && free(x, y, hw, hh, obs)) { cost = c; best = [x, y]; }
+    }
+    if (!best) best = [px < W / 2 ? -hw - 40 : W + hw + 40, py];
+    obs.push([best[0] - hw, best[1] - hh, best[0] + hw, best[1] + hh]);
+    return [(best[0] - W / 2) / u, (H / 2 - best[1]) / u];
   };
   const start = P[scene] || P.hero;
-  const cur3 = { s: [...start.s], k: [...start.k] };
+  const cur3 = { s: start.s[2], k: start.k[2] };
+  const pos = { s: null, k: null }, goal = { s: null, k: null };
+  let seen = '', seenAt = 0;
   let aspect = 1, mx = 0, my = 0, lastY = scrollY, vel = 0;
   const resize = () => {
     const w = innerWidth, hgt = innerHeight;
@@ -543,18 +697,29 @@ if (BT_LITE) {
     const t = clock.getElapsedTime();
     const halfW = Math.tan(THREE.MathUtils.degToRad(17.5)) * 12 * aspect;
     const fx = halfW / 6.7, fs = THREE.MathUtils.clamp(aspect / 1.6, .42, 1);
-    const tgt = (scene === 'cta' && aspect < 1) ? P.ctaM : (P[scene] || P.hero);
-    ['s', 'k'].forEach(key => { for (let i = 0; i < 3; i++) cur3[key][i] += (tgt[key][i] - cur3[key][i]) * .045; });
+    const tgt = (aspect < 1 && P[scene + 'M']) || P[scene] || P.hero;
+    const wide = aspect < 1 ? 1.6 : 1, ease = reduce ? 1 : .045;
+    const sig = scene + '|' + Math.round(scrollY) + '|' + innerWidth + 'x' + innerHeight, ms = performance.now();
+    if (reduce || !goal.s || (sig !== seen && ms - seenAt > 110) || ms - seenAt > 900) {
+      seen = sig; seenAt = ms;
+      const obs = obstacles();
+      ['s', 'k'].forEach(key => { goal[key] = dodge(key, tgt[key][0] * fx * wide, tgt[key][1], tgt[key][2] * fs, obs, goal[key]); });
+    }
+    ['s', 'k'].forEach(key => {
+      cur3[key] += (tgt[key][2] - cur3[key]) * ease;
+      if (!pos[key]) pos[key] = [...goal[key]];
+      const e = reduce ? 1 : .085;
+      pos[key][0] += (goal[key][0] - pos[key][0]) * e; pos[key][1] += (goal[key][1] - pos[key][1]) * e;
+    });
     vel += ((scrollY - lastY) - vel) * .1; lastY = scrollY;
     const squash = THREE.MathUtils.clamp(vel * .004, -.18, .18);
-    const wide = aspect < 1 ? 1.6 : 1;
 
-    spring.position.set(cur3.s[0] * fx * wide, cur3.s[1], 0);
-    spring.scale.set(cur3.s[2] * fs, cur3.s[2] * fs * (1 + squash), cur3.s[2] * fs);
+    spring.position.set(pos.s[0], pos.s[1], 0);
+    spring.scale.set(cur3.s * fs, cur3.s * fs * (1 + squash), cur3.s * fs);
     spring.rotation.set(.35 + my * .3, t * .5 + mx * .6, -.25);
 
-    knot.position.set(cur3.k[0] * fx * wide, cur3.k[1], -1);
-    knot.scale.setScalar(cur3.k[2] * fs);
+    knot.position.set(pos.k[0], pos.k[1], 0);
+    knot.scale.setScalar(cur3.k * fs);
     knot.rotation.set(t * .18 + my * .4, t * .27 + mx * .5, scrollY * .0012);
 
     renderer.render(sc, cam);

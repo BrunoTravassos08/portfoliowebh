@@ -1056,6 +1056,14 @@
     "Página anterior": "Previous page",
     "Próxima página": "Next page",
     "apresentação": "presentation",
+    "Próximo projeto": "Next project",
+    "Feeds, identidades visuais, sites e vídeos para marcas que querem ser lembradas pelo que mostram.": "Feeds, visual identities, websites and videos for brands that want to be remembered for what they show.",
+    "Social media, identidade visual, sites e apps: o portfólio completo de Bruno Travassos.": "Social media, visual identity, websites and apps: Bruno Travassos' complete portfolio.",
+    "VSL, animação narrada, edits de CS2, motion para apps e sites em movimento.": "VSL, narrated animation, CS2 edits, app motion and websites in motion.",
+    "Quem é Bruno Travassos, designer gráfico e webdesigner: trajetória, currículo e contatos.": "Who Bruno Travassos is, graphic and web designer: background, résumé and contacts.",
+    "Sites, apps e sistemas desenhados por Bruno Travassos, tela por tela.": "Websites, apps and systems designed by Bruno Travassos, screen by screen.",
+    "Identidade visual, site e social media da Blocko: um case completo.": "Visual identity, website and social media for Blocko: a complete case.",
+    "Identidade visual, link na bio e edits de CS2 para o streamer DeLuccky.": "Visual identity, link in bio and CS2 edits for the streamer DeLuccky.",
     "A seguir": "Up next"
   };
 
