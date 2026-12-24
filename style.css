@@ -717,8 +717,8 @@ a.card { text-decoration: none; }
 .svc-ex a { width: 104px; text-decoration: none; font-size: 13px; line-height: 1.25; color: var(--mute); transition: color .3s; }
 .svc-ex a > span { display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 5px; background: #1a1a1a; margin-bottom: 8px; }
 .svc-ex img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); transition: filter .4s, transform .9s var(--ease); }
-.svc-ex a.on, .svc-ex a:hover, .svc-ex a:focus-visible { color: var(--fg); }
-.svc-ex a.on img, .svc-ex a:hover img, .svc-ex a:focus-visible img { filter: none; transform: scale(1.05); }
+.svc-ex a:hover, .svc-ex a:focus-visible { color: var(--fg); }
+.svc-ex a:hover img, .svc-ex a:focus-visible img { filter: none; transform: scale(1.05); }
 .svc-go { grid-column: 1; grid-row: 2; align-self: end; justify-self: start; padding: 13px 22px; }
 .svc:hover .svc-go:not(:hover) { background: var(--fg); color: var(--bg); }
 .svc .svc-go:hover { background: transparent; color: var(--fg); }

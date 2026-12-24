@@ -189,44 +189,36 @@ if (BT_LITE) {
     const box = document.createElement('div');
     box.className = 'svc-fly'; box.setAttribute('aria-hidden', 'true');
     document.body.append(box);
-    let row = null, at = 0, pinned = false, timer = 0, raf = 0, x = 0, y = 0, tx = 0, ty = 0, z = 1, mx = 0, my = 0;
-    const links = () => [...row.querySelectorAll('.svc-ex a')];
-    const show = i => {
-      const ls = links(); at = i % ls.length;
-      ls.forEach((l, k) => l.classList.toggle('on', k === at));
-      const im = new Image(); im.alt = ''; im.src = ls[at].querySelector('img').src; im.style.zIndex = ++z;
+    // só com o mouse em cima de uma miniatura: mostra aquele trabalho, ao lado das miniaturas
+    let on = null, raf = 0, x = 0, y = 0, tx = 0, ty = 0, mx = 0, my = 0;
+    const show = a => {
+      const im = new Image(); im.alt = ''; im.src = a.querySelector('img').src;
       box.append(im); // a capa nova sobe por cima da anterior
       while (box.children.length > 3) box.firstChild.remove();
     };
     const loop = () => {
       const dx = tx - x, dy = ty - y; x += dx * .14; y += dy * .14;
       box.style.transform = `translate(${x}px, ${y}px) rotate(${Math.max(-9, Math.min(9, dx * .05))}deg)`;
-      raf = row || Math.abs(dx) + Math.abs(dy) > .5 ? requestAnimationFrame(loop) : 0;
+      raf = on || Math.abs(dx) + Math.abs(dy) > .5 ? requestAnimationFrame(loop) : 0;
     };
-    const leave = () => { if (!row) return; links().forEach(l => l.classList.remove('on')); row = null; clearInterval(timer); box.classList.remove('on'); };
+    const leave = () => { on = null; box.classList.remove('on'); };
     const move = e => {
       mx = e.clientX; my = e.clientY;
-      const li = e.target.closest && e.target.closest('.svc[data-ex]');
-      if (!li || e.pointerType !== 'mouse') return leave();
-      // fica ao lado do cursor, do lado que tem espaço, sem sair da tela
-      const w = box.offsetWidth, h = box.offsetHeight;
-      tx = e.clientX < innerWidth * .5 ? e.clientX + 36 : e.clientX - w - 36;
-      const col = li.querySelector('.svc-ex').getBoundingClientRect().left; // na coluna da direita, para antes das miniaturas
-      if (e.clientX >= col) tx = col - w - 24 + (e.clientX - col) * .06;
-      ty = Math.max(12, Math.min(innerHeight - h - 12, e.clientY - h * .5));
-      if (li !== row) {
-        const fresh = !row; leave(); row = li;
-        if (fresh && !raf) { x = tx; y = ty + 40; }
-        show(0); box.classList.add('on');
-        timer = setInterval(() => pinned || show(at + 1), 1300);
-        if (!raf) raf = requestAnimationFrame(loop);
-      }
-      const a = e.target.closest('.svc-ex a'), i = a ? links().indexOf(a) : -1;
-      pinned = i >= 0; if (pinned && i !== at) show(i);
+      const pic = e.pointerType === 'mouse' && e.target.closest && e.target.closest('.svc-ex a > span');
+      if (!pic) return on && leave();
+      const a = pic.parentNode, w = box.offsetWidth, h = box.offsetHeight;
+      const l = a.parentNode.firstElementChild.getBoundingClientRect().left, r = a.parentNode.lastElementChild.getBoundingClientRect().right, drift = (mx - l) * .12;
+      // à direita das miniaturas; em janela estreita, sem espaço ali, à esquerda
+      tx = r + 24 + w + (r - l) * .12 < innerWidth ? r + 24 + drift : l - w - 24 - (r - l) * .12 + drift;
+      ty = Math.max(12, Math.min(innerHeight - h - 12, my - h * .5));
+      if (a === on) return;
+      if (!on && !box.matches('.on') && !raf) { x = tx; y = ty + 40; }
+      on = a; show(a); box.classList.add('on');
+      if (!raf) raf = requestAnimationFrame(loop);
     };
     addEventListener('pointermove', move, { passive: true });
     document.documentElement.addEventListener('pointerleave', leave);
-    addEventListener('scroll', () => { const el = row && document.elementFromPoint(mx, my); if (row && !(el && row.contains(el))) leave(); }, { passive: true });
+    addEventListener('scroll', () => { if (on && !on.contains(document.elementFromPoint(mx, my))) leave(); }, { passive: true });
     document.addEventListener('click', leave, true);
   })();
 
