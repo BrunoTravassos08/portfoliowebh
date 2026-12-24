@@ -138,6 +138,38 @@ if (BT_LITE) {
     a.target = '_blank'; a.rel = 'noopener';
   });
 
+  /* ---------- depoimentos e resultados (Início) ---------- */
+  (() => {
+    const word = document.querySelector('.bala-w'), quotes = [...document.querySelectorAll('.say-q blockquote')], rows = [...document.querySelectorAll('.vw li:not(.vw-sub)')];
+    if (reduce || !word && !rows.length) return;
+    // "BALA" ganha os outros AAAAA conforme a pessoa rola
+    const as = word ? (word.innerHTML = word.textContent.replace(/A(?=A*$)/g, '<s>A</s>'), [...word.querySelectorAll('s')].slice(1)) : [];
+    // as falas se acendem palavra por palavra (o texto fica inteiro no HTML)
+    const split = n => [...n.childNodes].forEach(c => {
+      if (c.nodeType !== 3) return split(c);
+      const f = document.createDocumentFragment();
+      c.data.split(/(\s+)/).forEach(t => { if (!t.trim()) return f.append(t); const w = document.createElement('w'); w.textContent = t; f.append(w); });
+      c.replaceWith(f);
+    });
+    const sets = quotes.map(q => { split(q); return [q, [...q.querySelectorAll('w')]]; });
+    const step = (el, from, to) => { const y = el.getBoundingClientRect().top / innerHeight; return Math.min(1, Math.max(0, (from - y) / (from - to))); };
+    const paint = () => {
+      if (word) { const n = Math.round(step(word, .82, .38) * as.length); as.forEach((s, i) => s.classList.toggle('off', i >= n)); }
+      sets.forEach(([q, ws]) => { const n = Math.ceil(step(q, .85, .3) * ws.length); ws.forEach((w, i) => w.classList.toggle('on', i < n)); });
+    };
+    addEventListener('scroll', paint, { passive: true }); addEventListener('resize', paint); paint();
+    // números contam e as barras crescem uma vez
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target); e.target.classList.remove('pre');
+      const b = e.target.querySelector('b'), end = b.textContent, n = +b.dataset.n, dec = (String(b.dataset.n).split('.')[1] || '').length, sep = /\d\.\d/.test(end) ? '.' : ',', t0 = performance.now();
+      const unit = end.replace(/^[\d.,]+/, '');
+      const tick = t => { const k = Math.min(1, (t - t0) / 1400), v = n * (1 - Math.pow(1 - k, 4)); b.textContent = k < 1 ? v.toFixed(dec).replace('.', sep) + unit : end; k < 1 && requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    }), { threshold: .6 });
+    rows.forEach(r => { r.classList.add('pre'); io.observe(r); });
+  })();
+
   /* ---------- menu de cima: some ao descer, volta ao subir ---------- */
   (() => {
     const head = document.querySelector('header.top'), root = document.documentElement;
@@ -439,6 +471,7 @@ if (BT_LITE) {
     lbN = c.slides.length;
     lbCap.innerHTML = `<b>${esc(c.name)}</b><span>${esc(c.role)} · ${esc(c.category)}</span>`;
     lbRail.innerHTML = c.slides.map((s, k) => `<figure>${media(s, `${esc(c.name)}, slide ${k + 1}`, Math.abs(k - i) > 1)}</figure>`).join('');
+    lb.classList.toggle('prova', c.slides[0].startsWith('prova/'));
     lb.showModal();
     watch(lbRail);
     lbRail.scrollLeft = i * lbRail.clientWidth;
@@ -455,6 +488,13 @@ if (BT_LITE) {
     lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') lbGo(1); if (e.key === 'ArrowLeft') lbGo(-1); });
     lb.addEventListener('click', e => { if (e.target.tagName === 'FIGURE') lb.close(); });
   }
+
+  // prints dos depoimentos e resultados
+  const prints = [...document.querySelectorAll('.print')];
+  prints.forEach(b => b.addEventListener('click', () => {
+    const set = prints.filter(x => x.closest('section') === b.closest('section')), wpp = !!b.closest('.say');
+    openLb({ name: wpp ? 'Depoimentos' : 'Resultados', role: wpp ? 'WhatsApp' : 'Instagram', category: 'Prints originais', slides: set.map(x => 'prova/' + x.dataset.print) }, set.indexOf(b));
+  }));
 
   /* ---------- case sheet: projetos só de posts ----------
      Em vez de jogar todas as artes no lightbox, o case abre uma ficha: resumo, o carrossel
