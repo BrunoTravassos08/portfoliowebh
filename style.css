@@ -71,8 +71,9 @@ main, footer { position: relative; z-index: 1; }
 header.top {
   position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; z-index: 50;
   /* 99,6%: com fundo 100% opaco o Chrome recorta o canvas 3D na base da tela */
-  background: color-mix(in srgb, var(--bg) 99.6%, transparent); transition: background-color .8s var(--ease);
+  background: color-mix(in srgb, var(--bg) 99.6%, transparent); transition: background-color .8s var(--ease), transform .5s var(--ease);
 }
+.nav-off header.top { transform: translateY(calc(-100% - env(safe-area-inset-top, 0px))); } /* some ao descer, volta ao subir (app.js) */
 
 /* Hero */
 .hero { min-height: min(100svh, 980px); display: grid; align-content: center; padding-block: 120px 80px; }
@@ -633,3 +634,15 @@ a.card { text-decoration: none; }
 .fly-hold [data-split] .w span { animation-play-state: paused; }
 .fly-done .ap-icon, .fly-done .dl-clover, .cs.fly-to { animation: none; }
 .card, .nextp-in, .case-link { -webkit-tap-highlight-color: transparent; }
+/* Botão fixo do WhatsApp: sempre no tom oposto ao da página */
+.wpp { box-shadow: 0 0 0 1px color-mix(in srgb, var(--bg) 40%, transparent), 0 10px 28px rgba(0,0,0,.2); position: fixed; z-index: 55; right: calc(24px + env(safe-area-inset-right, 0px)); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); display: inline-flex; align-items: center; height: 60px; padding: 0 15px; border-radius: 30px; background: var(--fg); color: var(--bg); text-decoration: none; font-size: 16px; white-space: nowrap; transform: translateY(calc(var(--up, 0px) * -1)); transition: background-color .8s var(--ease), color .8s var(--ease); animation: wpp-in .7s .9s var(--ease) both; -webkit-tap-highlight-color: transparent; }
+.wpp svg { width: 30px; height: 30px; flex: none; display: block; }
+.wpp span { max-width: 0; opacity: 0; overflow: hidden; transition: max-width .5s var(--ease), opacity .3s, margin .5s var(--ease); }
+.wpp:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
+@media (hover: hover) { .wpp:hover span { max-width: 140px; opacity: 1; margin: 0 12px 0 9px; } }
+.wpp:focus-visible span { max-width: 140px; opacity: 1; margin: 0 12px 0 9px; }
+.cs .wpp { --bg: #1d1d1d; background: #f3f3f3; color: #1d1d1d; animation: none; --up: 0px !important; }
+@keyframes wpp-in { from { opacity: 0; scale: .5; } }
+@media (max-width: 860px) { .wpp { height: 54px; padding: 0 13px; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); } .wpp svg { width: 28px; height: 28px; } }
+@media (prefers-reduced-motion: reduce) { header.top, .wpp, .wpp span { transition: none; } .wpp { animation: none; } }
+@media print { .wpp { display: none; } }

@@ -71,6 +71,7 @@
     "Entre em contato pelo": "Get in touch on",
     "canal que preferir": "whichever channel you prefer",
     "Falar comigo": "Talk to me",
+    "Falar comigo no WhatsApp": "Talk to me on WhatsApp",
     "Ver outros projetos": "See other projects",
     "Design para social media": "Social media design",
     "Designer gráfico · © 2026": "Graphic designer · © 2026",

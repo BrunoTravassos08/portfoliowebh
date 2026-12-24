@@ -118,6 +118,17 @@ if (BT_LITE) {
       const ic = a.querySelector('svg:not(.wa)'); if (ic) ic.outerHTML = WA;
     });
   }
+  // botão fixo do WhatsApp no canto de todas as páginas (dentro da ficha do case ele vai junto, ver openCase)
+  const wpp = S.contact.whatsapp ? document.createElement('a') : null;
+  if (wpp) {
+    wpp.className = 'wpp'; wpp.href = 'sobre.html#contato'; wpp.setAttribute('aria-label', 'Falar comigo no WhatsApp');
+    wpp.innerHTML = '<span aria-hidden="true">Falar comigo</span><svg class="wa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>';
+    document.body.append(wpp); talk.push(wpp);
+    // no fim da página ele sobe junto com o rodapé, para não cobrir o texto
+    const foot = document.querySelector('footer');
+    const lift = () => { wpp.style.setProperty('--up', (foot ? Math.max(0, Math.round(innerHeight - foot.getBoundingClientRect().top)) : 0) + 'px'); };
+    addEventListener('scroll', lift, { passive: true }); addEventListener('resize', lift); window.ResizeObserver && new ResizeObserver(lift).observe(document.body); lift();
+  }
   if (here) lastSeen.set(here); else setTalk(lastSeen.get());
   addEventListener('pageshow', e => { if (e.persisted) here ? lastSeen.set(here) : setTalk(lastSeen.get()); });
   // videoteca: "Quero um Reel assim" também abre a conversa, já dizendo o que a pessoa quer
@@ -126,6 +137,22 @@ if (BT_LITE) {
     a.href = waLink(EN ? `Hi Bruno! I saw your videos on your portfolio. ${t}.` : `Oi, Bruno! Vi seus vídeos no portfólio. ${t}.`);
     a.target = '_blank'; a.rel = 'noopener';
   });
+
+  /* ---------- menu de cima: some ao descer, volta ao subir ---------- */
+  (() => {
+    const head = document.querySelector('header.top'), root = document.documentElement;
+    if (!head) return;
+    let last = scrollY, run = 0;
+    const show = on => root.classList.toggle('nav-off', !on);
+    addEventListener('scroll', () => {
+      const y = Math.min(Math.max(0, scrollY), root.scrollHeight - innerHeight), d = y - last; last = y; // sem o elástico do iPhone
+      if (y < 90) { run = 0; return show(true); }
+      if (Math.abs(d) > innerHeight * .8) { run = 0; return; } // salto de link, não é rolagem
+      run = Math.sign(d) === Math.sign(run) ? run + d : d;
+      if (run > 12) show(false); else if (run < -8) show(true);
+    }, { passive: true });
+    head.addEventListener('focusin', () => show(true)); // quem navega pelo teclado sempre vê o menu
+  })();
 
   /* ---------- menu do celular ---------- */
   (() => {
@@ -447,7 +474,7 @@ if (BT_LITE) {
         const b = e.target.closest('[data-post]');
         if (b) { const p = cs._posts[+b.dataset.post]; openLb({ ...cs._c, name: `${cs._c.name} · ${p.title}`, slides: p.slides }, 0); }
       });
-      cs.addEventListener('close', () => { cs.querySelectorAll('video').forEach(v => { vio && vio.unobserve(v); v.pause(); }); cs.innerHTML = ''; });
+      cs.addEventListener('close', () => { if (wpp) document.body.append(wpp); cs.querySelectorAll('video').forEach(v => { vio && vio.unobserve(v); v.pause(); }); cs.innerHTML = ''; });
     }
     if (cs.open) cs.querySelectorAll('video').forEach(v => { vio && vio.unobserve(v); v.pause(); });
     cs._c = c; cs._posts = posts; lastSeen.set(c);
@@ -485,6 +512,7 @@ if (BT_LITE) {
     const deckHost = cs.querySelector('.cs-deck');
     if (deckHost) carousel(deckHost, { ...c, slides: deck });
     watch(cs);
+    if (wpp) cs.append(wpp);
     if (!cs.open) cs.showModal();
     cs.scrollTop = 0;
   }

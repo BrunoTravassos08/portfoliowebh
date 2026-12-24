@@ -52,7 +52,8 @@
 
 /* biblioteca */
 .vt-lib { padding-top: clamp(20px, 2.4vw, 32px); padding-bottom: clamp(56px, 6vw, 96px); }
-.vt-bar { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 62px); z-index: 3; display: flex; align-items: center; gap: 12px; padding: 14px 0; margin: 0 0 clamp(12px, 1.6vw, 20px); background: var(--bg); transition: background-color .8s var(--ease); }
+.vt-bar { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 62px); z-index: 3; display: flex; align-items: center; gap: 12px; padding: 14px 0; margin: 0 0 clamp(12px, 1.6vw, 20px); background: var(--bg); transition: background-color .8s var(--ease), top .5s var(--ease); }
+.nav-off .vt-bar { top: env(safe-area-inset-top, 0px); }
 .vt-filters { margin: 0; flex: 1 1 auto; min-width: 0; }
 .vt-all { flex: none; position: relative; z-index: 1; padding-left: 12px !important; font: inherit; font-size: 13px; color: var(--mute); background: none; border: 0; padding: 8px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
 .vt-all:hover { color: var(--fg); }
