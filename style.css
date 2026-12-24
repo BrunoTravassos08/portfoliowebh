@@ -708,25 +708,9 @@ a.card { text-decoration: none; }
 }
 @media (prefers-reduced-motion: reduce) { .bala-w s, .say-q w, .vw i { transition: none; } }
 
-/* Serviços: exemplos, "Quero um assim" e a capa que segue o mouse */
+/* Serviços: link para o orçamento */
 .svc h3 { text-wrap: balance; }
-.svc { grid-template-rows: auto 1fr; padding-block: 34px 38px; }
-.svc > p { grid-column: 2; }
-.svc h3 { grid-row: 1; }
-.svc-ex { grid-column: 2; display: flex; gap: 16px; margin-top: 14px; }
-.svc-ex a { width: 104px; text-decoration: none; font-size: 13px; line-height: 1.25; color: var(--mute); transition: color .3s; }
-.svc-ex a > span { display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 5px; background: #1a1a1a; margin-bottom: 8px; }
-.svc-ex img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); transition: filter .4s, transform .9s var(--ease); }
-.svc-ex a:hover, .svc-ex a:focus-visible { color: var(--fg); }
-.svc-ex a:hover img, .svc-ex a:focus-visible img { filter: none; transform: scale(1.05); }
-.svc-go { grid-column: 1; grid-row: 2; align-self: end; justify-self: start; padding: 13px 22px; }
-.svc:hover .svc-go:not(:hover) { background: var(--fg); color: var(--bg); }
-.svc .svc-go:hover { background: transparent; color: var(--fg); }
-#servicos .hint a, .feed-tx a { text-underline-offset: 5px; text-decoration-thickness: 1px; }
-.svc-fly { position: fixed; left: 0; top: 0; z-index: 40; width: clamp(220px, 19vw, 300px); aspect-ratio: 4 / 5; pointer-events: none; opacity: 0; scale: .7; transition: opacity .25s, scale .5s var(--ease); will-change: transform; }
-.svc-fly.on { opacity: 1; scale: 1; }
-.svc-fly img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 8px; animation: svc-in .55s var(--ease) both; box-shadow: 0 24px 60px rgba(0,0,0,.28); }
-@keyframes svc-in { from { clip-path: inset(100% 0 0 0 round 8px); } to { clip-path: inset(0 0 0 0 round 8px); } }
+#servicos .hint a { text-underline-offset: 5px; text-decoration-thickness: 1px; }
 
 /* Orçamento em 3 toques: uma frase com três lacunas */
 .say-it { margin: 0; font-size: clamp(38px, 5.4vw, 88px); line-height: 1.1; letter-spacing: -.045em; font-weight: 500; min-height: 2.2em; }
@@ -766,11 +750,6 @@ a.card { text-decoration: none; }
 .feed-grid.shut img { border-radius: 0; will-change: auto; }
 
 @media (max-width: 860px) {
-  .svc > p, .svc-ex, .svc-go { grid-column: 1; grid-row: auto; }
-  .svc-ex { gap: 10px; margin-top: 10px; }
-  .svc-ex a { flex: 0 0 calc((100% - 20px) / 3); width: auto; min-width: 0; }
-  .svc-ex img { filter: none; }
-  .svc-go { order: 3; margin-top: 12px; }
   .say-it { min-height: 3.3em; }
   .ask button { padding: 11px 18px; min-height: 48px; }
   .feed-pin { grid-template-columns: minmax(0, 1fr); gap: 22px; justify-items: center; }

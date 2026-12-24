@@ -38,7 +38,6 @@
     "Ver o site em português": "Ver o site em português",
     "Páginas": "Pages",
     "Monte seu orçamento em 3 toques": "Build your quote in 3 taps",
-    "Quero um assim": "I want one like this",
     "Social media · Aline Foletto": "Social media · Aline Foletto",
     "Nove posts,": "Nine posts,",
     "um feed": "one feed",

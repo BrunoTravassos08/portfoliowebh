@@ -170,58 +170,6 @@ if (BT_LITE) {
     rows.forEach(r => { r.classList.add('pre'); io.observe(r); });
   })();
 
-  /* ---------- serviços (Início): exemplos, "Quero um assim" e a capa que segue o mouse ---------- */
-  (() => {
-    const rows = [...document.querySelectorAll('.svc[data-ex]')];
-    if (!rows.length) return;
-    const VID = (window.BT_VIDEOS || { ALL: [] }).ALL;
-    rows.forEach(li => {
-      const title = li.querySelector('h3').textContent.trim();
-      const ex = li.dataset.ex.split(' ').map(k => {
-        const [id, pic] = k.split(':'), p = S.projects.find(p => p.id === id), v = !p && VID.find(v => v.key === id);
-        return p ? { id, name: p.name, pic: pic || p.slides[0], href: p.page || `projetos.html?p=${id}` } : v && { name: v.name, pic: v.poster.replace(/\.webp$/, ''), href: `videos.html?v=${encodeURIComponent(id)}` };
-      }).filter(Boolean);
-      li.insertAdjacentHTML('beforeend', `
-        ${S.contact.whatsapp ? `<a class="btn svc-go" href="${esc(waLink(EN ? `Hi Bruno! I saw ${title} on your portfolio and I want one like that.` : `Oi, Bruno! Vi ${title} no seu portfólio e quero um assim.`))}" target="_blank" rel="noopener">Quero um assim ${WA}</a>` : ''}
-        <div class="svc-ex">${ex.map(e => `<a href="${e.href}"${e.id ? ` data-id="${e.id}"` : ''}><span><img src="img/${e.pic}.webp" alt="" loading="lazy" decoding="async" width="1080" height="1350"></span>${esc(e.name)}</a>`).join('')}</div>`);
-    });
-    if (reduce || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    const box = document.createElement('div');
-    box.className = 'svc-fly'; box.setAttribute('aria-hidden', 'true');
-    document.body.append(box);
-    // só com o mouse em cima de uma miniatura: mostra aquele trabalho, ao lado das miniaturas
-    let on = null, raf = 0, x = 0, y = 0, tx = 0, ty = 0, mx = 0, my = 0;
-    const show = a => {
-      const im = new Image(); im.alt = ''; im.src = a.querySelector('img').src;
-      box.append(im); // a capa nova sobe por cima da anterior
-      while (box.children.length > 3) box.firstChild.remove();
-    };
-    const loop = () => {
-      const dx = tx - x, dy = ty - y; x += dx * .14; y += dy * .14;
-      box.style.transform = `translate(${x}px, ${y}px) rotate(${Math.max(-9, Math.min(9, dx * .05))}deg)`;
-      raf = on || Math.abs(dx) + Math.abs(dy) > .5 ? requestAnimationFrame(loop) : 0;
-    };
-    const leave = () => { on = null; box.classList.remove('on'); };
-    const move = e => {
-      mx = e.clientX; my = e.clientY;
-      const pic = e.pointerType === 'mouse' && e.target.closest && e.target.closest('.svc-ex a > span');
-      if (!pic) return on && leave();
-      const a = pic.parentNode, w = box.offsetWidth, h = box.offsetHeight;
-      const l = a.parentNode.firstElementChild.getBoundingClientRect().left, r = a.parentNode.lastElementChild.getBoundingClientRect().right, drift = (mx - l) * .12;
-      // à direita das miniaturas; em janela estreita, sem espaço ali, à esquerda
-      tx = r + 24 + w + (r - l) * .12 < innerWidth ? r + 24 + drift : l - w - 24 - (r - l) * .12 + drift;
-      ty = Math.max(12, Math.min(innerHeight - h - 12, my - h * .5));
-      if (a === on) return;
-      if (!on && !box.matches('.on') && !raf) { x = tx; y = ty + 40; }
-      on = a; show(a); box.classList.add('on');
-      if (!raf) raf = requestAnimationFrame(loop);
-    };
-    addEventListener('pointermove', move, { passive: true });
-    document.documentElement.addEventListener('pointerleave', leave);
-    addEventListener('scroll', () => { if (on && !on.contains(document.elementFromPoint(mx, my))) leave(); }, { passive: true });
-    document.addEventListener('click', leave, true);
-  })();
-
   /* ---------- orçamento em 3 toques: a frase se completa e o terceiro toque abre o WhatsApp ---------- */
   (() => {
     const box = document.getElementById('orcamento');
@@ -772,13 +720,12 @@ if (BT_LITE) {
         const pic = el.querySelector('.pic'), face = pic.querySelector('.face'), open = el.matches(':hover') && matchMedia('(hover: hover)').matches || el.matches(':focus-visible');
         return [pic, face && !open ? face : pic.querySelector('img:not(.face)')];
       }
-      if (el.matches('.svc-ex a')) return [el.querySelector('span'), el.querySelector('img')];
       if (el.matches('.nextp-in')) return [el.querySelector('.nextp-pic'), el.querySelector('.nextp-pic img')];
       const all = [...el.closest('.case').querySelectorAll('.slide')].filter(s => { const r = s.getBoundingClientRect(); return shown(r) && r.left > -r.width / 2 && s.querySelector('img'); });
       const s = all.find(s => s.querySelector('img').src.endsWith('/' + p.slides[0] + '.webp')) || all[0];
       return s ? [s, s.querySelector('img')] : [el, null];
     };
-    const LINKS = '.card[data-id], .case-link, .nextp-in, .svc-ex a[data-id]';
+    const LINKS = '.card[data-id], .case-link, .nextp-in';
     const find = t => { const el = t.closest && t.closest(LINKS), id = el && (el.dataset.id || el.closest('[data-id]').dataset.id); return el && [el, S.projects.find(p => p.id === id)]; };
 
     if (!reduce && !BT_LITE) {
