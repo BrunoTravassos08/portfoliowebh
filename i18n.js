@@ -1092,6 +1092,7 @@
     "clique em um post para ver o carrossel": "click a post to see the carousel",
     "ver post": "see post",
     "ver": "view",
+    "Ver os prints do Instagram": "See the Instagram screenshots",
     "Quero um projeto assim": "I want a project like this",
     "Case do projeto": "Project case",
     "Fechar o case": "Close the case",

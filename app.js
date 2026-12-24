@@ -208,10 +208,16 @@ if (BT_LITE) {
   /* ---------- feed que se monta: os nove posts voam e fecham a grade 3x3 conforme a rolagem ---------- */
   (() => {
     const sec = document.querySelector('.feedup');
-    if (!sec || reduce) return;
-    sec.classList.add('live');
+    if (!sec) return;
     const grid = sec.querySelector('.feed-grid'), im = [...grid.children];
-    im.forEach(i => { i.loading = 'eager'; });
+    // as imagens só baixam quando a seção está a uma tela de distância
+    const near = new IntersectionObserver(e => {
+      if (!e.some(x => x.isIntersecting)) return;
+      near.disconnect(); im.forEach(i => { i.src = i.dataset.src; });
+    }, { rootMargin: '100% 0px' });
+    near.observe(sec);
+    if (reduce) return;
+    sec.classList.add('live');
     // de onde cada post sai (em larguras e alturas de tela), giro, tamanho e a vez dele de pousar
     const FROM = [[-.72, -.5, -28, 1.5, 2], [-.3, -.95, 18, 1.2, 5], [.42, -.8, 26, 1.7, 1], [-.95, .1, 22, 1.3, 7], [-.38, .75, -16, 2.1, 0], [.6, .12, -24, 1.4, 4], [-.7, .7, 30, 1.8, 3], [.1, 1, -20, 1.3, 8], [.5, .72, 16, 1.6, 6]];
     const back = t => { const c = 1.15, u = t - 1; return 1 + (c + 1) * u * u * u + c * u * u; };
@@ -560,6 +566,8 @@ if (BT_LITE) {
     const set = prints.filter(x => x.closest('section') === b.closest('section')), wpp = !!b.closest('.say');
     openLb({ name: wpp ? 'Depoimentos' : 'Resultados', role: wpp ? 'WhatsApp' : 'Instagram', category: 'Prints originais', slides: set.map(x => 'prova/' + x.dataset.print) }, set.indexOf(b));
   }));
+  // no celular os prints dos Reels abrem por um botão, em versão sem o vão entre o nome e o número
+  document.querySelector('.provas-btn')?.addEventListener('click', () => openLb({ name: 'Resultados', role: 'Instagram', category: 'Prints originais', slides: [...document.querySelectorAll('.provas .print')].map(x => 'prova/' + x.dataset.print + '-m') }, 0));
 
   /* ---------- case sheet: projetos só de posts ----------
      Em vez de jogar todas as artes no lightbox, o case abre uma ficha: resumo, o carrossel
