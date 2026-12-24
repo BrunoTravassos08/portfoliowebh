@@ -1,7 +1,7 @@
 /* ---------- Versão do Claude (artifact): Projetos e cases abrem no GitHub Pages ----------
    O artifact aceita no máximo 511 arquivos, então lá ficam só Início, Sobre e Vídeos. As páginas abaixo e as imagens
    que só elas usam existem apenas no repositório. No próprio GitHub Pages (e em localhost) nada disto age. */
-const BT_LITE = !/(^|\.)github\.io$|^localhost$|^127\.|^$/.test(location.hostname);
+const BT_LITE = location.protocol !== 'file:' && !/(^|\.)github\.io$|^localhost$|^127\./.test(location.hostname);
 if (BT_LITE) {
   const PAGES = 'https://brunotravassos08.github.io/portfoliowebh/';
   const fix = a => {
