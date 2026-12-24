@@ -165,7 +165,7 @@ if (BT_LITE) {
   const nextOf = p => S.projects[(S.projects.indexOf(p) + 1) % S.projects.length];
   const nextHtml = (n, inSheet) => {
     const stay = inSheet && !n.page;
-    return `<${stay ? 'button type="button" data-next' : `a href="${n.page || 'projetos.html?p=' + n.id}"`} class="nextp-in">
+    return `<${stay ? 'button type="button" data-next' : `a href="${n.page || 'projetos.html?p=' + n.id}"`} class="nextp-in" data-id="${n.id}">
         <span class="nextp-tx"><span class="eyebrow">Próximo projeto</span><span class="nm">${esc(n.name)}</span><span class="rl">${esc(n.role)}</span><span class="go">${icon('M4 12h16M13 5l7 7-7 7')}</span></span>
         <span class="nextp-pic"><img src="img/${n.slides[0]}.webp" alt="" loading="lazy" width="1080" height="1350"></span>
       </${stay ? 'button' : 'a'}>`;
@@ -490,8 +490,143 @@ if (BT_LITE) {
   }
   // projetos sem página própria abrem a ficha; o resto continua no lightbox
   const openProject = c => c.page ? (location.href = c.page) : openCase(c);
+
+  /* Capa que vira página: a capa clicada cresce até a tela toda e pousa no topo do case (ícone do app, trevo, primeiro slide da ficha;
+     sem alvo visível, sobe como cortina). Entre páginas, o <script> do <head> de projetos/app/blocko/deluccky recria a capa cheia (bt-fly). */
+  const fly = (() => {
+    const root = document.documentElement;
+    const wait = (p, ms) => Promise.race([Promise.resolve(p).catch(() => {}), new Promise(r => setTimeout(r, ms))]);
+    // Moldura (clip-path) e imagem (transform) mudam no mesmo quadro, em JS: em CSS cada uma roda numa thread e elas desencontram.
+    const ease = t => { let a = 0, b = 1, u; for (let i = 0; i < 18; i++) { u = (a + b) / 2; 3 * u * (1 - u) * (1 - u) * .65 + 3 * u * u * (1 - u) * .2 + u * u * u < t ? a = u : b = u; } return 3 * u * u * (1 - u) + u * u * u; };
+    let skip = false;
+    const tween = (ms, draw) => new Promise(done => {
+      let run = 0, last = 0, first = 0; skip = false; draw(0);
+      const tick = now => { // passo de no máximo 50 ms: se a página engasgar, a animação espera em vez de pular (até o dobro do tempo)
+        first = first || now; if (last) run += Math.min(50, now - last); last = now;
+        if (now - first > ms * 2) skip = true;
+        const t = skip ? 1 : Math.min(1, run / ms); draw(t);
+        t < 1 ? requestAnimationFrame(tick) : done();
+      };
+      requestAnimationFrame(tick);
+    });
+    const mix = (a, b, t) => a + (b - a) * t;
+    // k = 0: moldura no retângulo r; k = 1: tela cheia
+    const frameAt = (ov, r, rad, k) => { ov.style.clipPath = `inset(${mix(r.top, 0, k)}px ${mix(ov.offsetWidth - r.right, 0, k)}px ${mix(ov.offsetHeight - r.bottom, 0, k)}px ${mix(r.left, 0, k)}px round ${mix(rad, 0, k)}px)`; };
+    // imagem do tamanho cheio até cobrir r com a proporção ar
+    const imgAt = (el, r, ar, y, k) => {
+      const W = el.offsetWidth, L = el.offsetLeft, T = el.offsetTop, w = Math.max(r.width, r.height * ar);
+      const s = mix(w / W, 1, k), x = mix(r.left + (r.width - w) / 2, L, k), t = mix(r.top + (r.height - w / ar) * y, T, k);
+      el.style.transform = `translate(${x - L}px, ${t - T}px) scale(${s})`;
+    };
+    const radius = (el, r) => { const v = getComputedStyle(el).borderTopLeftRadius; return v.includes('%') ? parseFloat(v) / 100 * r.width : parseFloat(v) || 0; };
+    const ramp = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+    const layer = (ov, src) => { const i = new Image(); i.alt = ''; i.decoding = 'sync'; i.src = src; ov.append(i); return i; };
+    const shown = r => r.width > 0 && r.bottom > 90 && r.top < innerHeight - 40 && r.right > 20 && r.left < innerWidth - 20;
+    let busy = false;
+    const clean = () => { busy = false; document.querySelectorAll('.fly').forEach(o => o.remove()); root.classList.remove('fly-in', 'fly-hold', 'fly-out'); };
+
+    const grow = async (from, face, cover, host) => { // from: moldura clicada; face: a imagem que está à vista nela
+      const ov = document.createElement('div'); ov.className = 'fly'; ov.setAttribute('aria-hidden', 'true'); ov.style.visibility = 'hidden';
+      const big = layer(ov, cover), look = face && face.currentSrc && face.currentSrc !== big.src ? layer(ov, face.currentSrc) : null;
+      host.append(ov);
+      await wait(big.decode(), 300);
+      const r = from.getBoundingClientRect(), rad = radius(from, r), y = face ? 0 : .5;
+      const gray = face && /grayscale\(1\)/.test(getComputedStyle(face).filter);
+      if (look) { look.style.objectFit = 'cover'; look.style.objectPosition = getComputedStyle(face).objectPosition; if (gray) look.style.filter = 'grayscale(1)'; }
+      ov.style.visibility = ''; root.classList.add('fly-out'); // o 3D descansa enquanto a capa cresce
+      await tween(520, t => {
+        const k = ease(t);
+        frameAt(ov, r, rad, k); imgAt(big, r, .8, y, k);
+        if (look) { imgAt(look, r, .8, y, k); look.style.opacity = 1 - ramp(t, .05, .6); }
+        else if (gray) big.style.filter = t < 1 ? `grayscale(${1 - ramp(t, 0, .7)})` : '';
+      });
+      return ov;
+    };
+
+    const land = async (ov, target) => {
+      const big = ov.querySelector('img'), pic = target && (target.matches('img') ? target : target.querySelector('img'));
+      ov.style.animation = 'none'; root.classList.remove('fly-out');
+      if (pic) { pic.loading = 'eager'; await wait(Promise.all([document.fonts && document.fonts.ready, pic.decode()]), 700); }
+      const r = target && target.getBoundingClientRect();
+      setTimeout(() => root.classList.remove('fly-hold'), 330);
+      const end = () => { skip = true; };
+      addEventListener('wheel', end, { once: true, passive: true }); addEventListener('touchmove', end, { once: true, passive: true });
+      if (r && shown(r) && innerHeight - r.top > Math.min(160, r.height * .4)) {
+        const rad = radius(target, r), ar = r.width / r.height;
+        let ic = null;
+        if (pic && pic.currentSrc !== big.src) {
+          const W = Math.max(innerWidth, innerHeight * ar), ps = getComputedStyle(pic); ic = layer(ov, pic.currentSrc);
+          Object.assign(ic.style, { width: W + 'px', height: W / ar + 'px', left: (innerWidth - W) / 2 + 'px', top: (innerHeight - W / ar) / 2 + 'px', objectFit: ps.objectFit, objectPosition: ps.objectPosition });
+        }
+        target.style.visibility = 'hidden';
+        await tween(720, t => {
+          const k = 1 - ease(t);
+          frameAt(ov, r, rad, k); imgAt(big, r, .8, .5, k);
+          if (ic) { imgAt(ic, r, ar, .5, k); ic.style.opacity = ramp(t, .22, .55); }
+        });
+      } else {
+        await tween(720, t => { const k = ease(t) * 100; ov.style.clipPath = `inset(0% 0% ${k}% 0%)`; big.style.transform = `translateY(${-k * .18}%)`; });
+      }
+      root.classList.add('fly-done'); if (target) target.style.visibility = '';
+      clean();
+    };
+
+    const sheet = async (ov, p) => { // abre a ficha por baixo da capa cheia
+      if (cs) cs.classList.add('fly-to');
+      openCase(p); cs.classList.add('fly-to'); cs.append(ov);
+      await land(ov, cs.querySelector('.cs-deck .slide'));
+    };
+
+    // de onde a capa sai: a moldura e a imagem à vista
+    const origin = (el, p) => {
+      if (el.matches('.card')) {
+        const pic = el.querySelector('.pic'), face = pic.querySelector('.face'), open = el.matches(':hover') && matchMedia('(hover: hover)').matches || el.matches(':focus-visible');
+        return [pic, face && !open ? face : pic.querySelector('img:not(.face)')];
+      }
+      if (el.matches('.nextp-in')) return [el.querySelector('.nextp-pic'), el.querySelector('.nextp-pic img')];
+      const all = [...el.closest('.case').querySelectorAll('.slide')].filter(s => { const r = s.getBoundingClientRect(); return shown(r) && r.left > -r.width / 2 && s.querySelector('img'); });
+      const s = all.find(s => s.querySelector('img').src.endsWith('/' + p.slides[0] + '.webp')) || all[0];
+      return s ? [s, s.querySelector('img')] : [el, null];
+    };
+    const LINKS = '.card[data-id], .case-link, .nextp-in';
+    const find = t => { const el = t.closest && t.closest(LINKS), id = el && (el.dataset.id || el.closest('[data-id]').dataset.id); return el && [el, S.projects.find(p => p.id === id)]; };
+
+    if (!reduce && !BT_LITE) {
+      document.addEventListener('click', async e => {
+        const hit = find(e.target);
+        if (!hit || !hit[1] || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || hit[0].target === '_blank') return;
+        const [el, p] = hit, stay = !p.page && el.matches('button') && lb;
+        e.preventDefault(); e.stopPropagation();
+        if (busy) return;
+        busy = true;
+        const cover = `img/${p.slides[0]}.webp`, href = el.href || p.page, [from, face] = origin(el, p);
+        let ov;
+        try { ov = await grow(from, face, cover, cs && cs.open ? cs : root); } catch (_) {}
+        if (stay) return ov ? sheet(ov, p) : (clean(), openCase(p));
+        try { if (ov) sessionStorage.setItem('bt-fly', JSON.stringify({ src: cover, t: Date.now() })); } catch (_) {}
+        location.href = href;
+        setTimeout(clean, 6000); // a página não abriu: devolve a tela
+      }, true);
+      // adianta a página e a capa quando o mouse ou o dedo chega
+      const ready = new Set();
+      const warm = e => {
+        const hit = find(e.target); if (!hit || !hit[1] || ready.has(hit[1].id)) return;
+        ready.add(hit[1].id); new Image().src = `img/${hit[1].slides[0]}.webp`;
+        if (hit[0].href) { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = hit[0].href; document.head.append(l); }
+      };
+      document.addEventListener('pointerover', warm, { passive: true }); document.addEventListener('pointerdown', warm, { passive: true });
+    }
+    addEventListener('pageshow', e => { if (e.persisted) clean(); });
+    const arrive = p => {
+      const ov = document.querySelector('.fly'); if (!ov) return false;
+      if (p) sheet(ov, p); else land(ov, document.querySelector('.ap-icon, .dl-clover'));
+      return true;
+    };
+    return { arrive };
+  })();
+
   // ?p=<id> abre direto a ficha do projeto (link vindo da videoteca)
-  { const qp = new URLSearchParams(location.search).get('p'); const qc = qp && S.projects.find(p => p.id === qp); if (qc) openProject(qc); }
+  { const qp = new URLSearchParams(location.search).get('p'); const qc = qp && S.projects.find(p => p.id === qp); if (!(qc && !qc.page && fly.arrive(qc)) && qc) openProject(qc); else if (!qc) fly.arrive(); }
 
   watch(document);
   lb && lb.addEventListener('close', () => { lbRail.querySelectorAll('video').forEach(v => { vio && vio.unobserve(v); v.pause(); }); lbRail.innerHTML = ''; });
@@ -589,18 +724,68 @@ if (BT_LITE) {
   sc.environment = pmrem.fromEquirectangular(etex).texture;
   const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 1, roughness: .07 });
 
+  /* Início: espelho de verdade. O cromado reflete as capas dos projetos (img/hero-obras.webp, 7 x 2 capas), que correm
+     pelas voltas da mola; fora da abertura ele volta ao estúdio em preto e branco. Precisa de WebGL2; sem ele fica o cromado comum. */
+  const mirror = document.querySelector('.hero') && renderer.capabilities.isWebGL2 ? new THREE.ShaderMaterial({
+    uniforms: { studio: { value: etex }, works: { value: null }, amt: { value: 0 }, shift: { value: 0 }, lay: { value: 1 }, ring: { value: new THREE.Matrix3() } },
+    vertexShader: `attribute float run; varying float along; varying vec3 n, p; // run = posição ao longo da mola (0 a 1)
+      void main() { along = run; n = mat3(modelMatrix) * normal; vec4 w = modelMatrix * vec4(position, 1.); p = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragmentShader: `uniform sampler2D studio, works; uniform float amt, shift, lay; uniform mat3 ring; varying float along; varying vec3 n, p;
+      const float SEEN = 5., QUEUE = -10.; // capas em volta da peça ao mesmo tempo; quanto a fila avança de uma ponta à outra
+      void main() {
+        vec3 v = normalize(p - cameraPosition), N = normalize(n), d = reflect(v, N);
+        vec3 c = texture2D(studio, vec2(atan(d.x, d.z) / 6.2831853 + .5, asin(clamp(d.y, -1., 1.)) / 3.14159265 + .5), -20.).rgb;
+        d = ring * d; // o anel de capas acompanha a inclinação da mola
+        float a = atan(d.x, d.z) / 6.2831853, y = asin(clamp(d.y, -1., 1.)) / 3.14159265;
+        // derivadas sem o salto da emenda atrás da peça
+        float a2 = fract(a + 1.) - .5; vec2 g1 = vec2(dFdx(a), dFdy(a)), g2 = vec2(dFdx(a2), dFdy(a2));
+        vec2 ga = abs(g1.x) + abs(g1.y) < abs(g2.x) + abs(g2.y) ? g1 : g2, gy = vec2(dFdx(y), dFdy(y));
+        c = smoothstep(.02, .98, c);
+        if (amt > 0.) {
+          float s = a * SEEN + along * QUEUE + shift, k = mod(floor(s), 14.), H = (lay > .5 ? 1.12 : 1.25) / SEEN * 2. * .94, fy = length(gy), fs;
+          vec2 gs = ga * SEEN + vec2(dFdx(along), dFdy(along)) * QUEUE; fs = length(gs);
+          vec2 q = vec2((fract(s) - .5) / .94 + .5, y / H + .5);
+          float rim = abs(y) - H * .5;
+          vec3 w = c * mix(.12, 1.15, smoothstep(.02, .24, rim));                                // cromado em volta das capas
+          w = mix(w, vec3(1.), (1. - smoothstep(.005, .005 + fy + .004, abs(rim - .03))) * (1. - smoothstep(.02, .06, fy))); // fio de luz
+          vec2 e = min(q, 1. - q) / max(vec2(fs, fy / H), .0001); // bordas das capas sem serrilhado
+          float inside = clamp(min(e.x, e.y) + .5, 0., 1.);
+          if (inside > 0.) {
+            vec2 cell = vec2(mod(k, 7.), 1. - floor(k / 7.)), sz = vec2(1. / 7., .5), gx = vec2(gs.x, gy.x / H), gz = vec2(gs.y, gy.y / H);
+            if (lay > .5) { q = vec2(1. - q.y, q.x); gx = vec2(-gx.y, gx.x); gz = vec2(-gz.y, gz.x); } // mola deitada: capas em pé
+            w = mix(w, textureGrad(works, (cell + clamp(q, .006, .994)) * sz, gx * sz, gz * sz).rgb, inside);
+          }
+          c = mix(c, w, amt);
+        }
+        float f = pow(1. - max(dot(-v, N), 0.), 4.);
+        gl_FragColor = vec4(mix(c, vec3(1.), f * .3), 1.);
+      }`
+  }) : null;
+  let worksOn = 0;
+  if (mirror) {
+    etex.wrapS = THREE.RepeatWrapping;
+    const load = () => new THREE.TextureLoader().load('img/hero-obras.webp', t => {
+      t.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+      mirror.uniforms.works.value = t; worksOn = 1; if (reduce) frame();
+    });
+    document.readyState === 'complete' ? load() : addEventListener('load', load, { once: true });
+  }
+
   class Helix extends THREE.Curve {
     getPoint(t, out = new THREE.Vector3()) {
-      const a = t * Math.PI * 2 * 5.5;
+      const a = t * Math.PI * 2 * (mirror ? 3.6 : 5.5);
       return out.set(Math.cos(a) * 1.25, (t - .5) * 5.4, Math.sin(a) * 1.25);
     }
   }
   const spring = new THREE.Group();
-  spring.add(new THREE.Mesh(new THREE.TubeGeometry(new Helix(), 280, .3, 18, false), mat));
-  const cap = new THREE.SphereGeometry(.3, 20, 10), hx = new Helix();
-  [0, 1].forEach(t => { const m = new THREE.Mesh(cap, mat); m.position.copy(hx.getPoint(t)); spring.add(m); });
-  const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(1.35, .44, 160, 26, 2, 3), mat);
-  sc.add(spring, knot);
+  const skin = mirror || mat, fat = mirror ? .46 : .3; // no Início a mola é mais grossa, para as capas serem reconhecíveis
+  const run = (g, v) => { g.setAttribute('run', new THREE.BufferAttribute(Float32Array.from({ length: g.attributes.position.count }, (_, i) => v === undefined ? g.attributes.uv.getX(i) : v), 1)); return g; };
+  spring.add(new THREE.Mesh(run(new THREE.TubeGeometry(new Helix(), 280, fat, mirror ? 32 : 18, false)), skin));
+  const cap = new THREE.SphereGeometry(fat, mirror ? 32 : 20, mirror ? 20 : 10), hx = new Helix();
+  [0, 1].forEach(t => { const m = new THREE.Mesh(run(cap.clone(), t), skin); m.position.copy(hx.getPoint(t)); spring.add(m); });
+  const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(1.35, .44, 160, 26, 2, 3), skin); run(knot.geometry, 0);
+  const arm = new THREE.Group(); // inclina a mola: em pé nas seções, deitada na abertura
+  arm.add(spring); sc.add(arm, knot);
 
   // positions per section, in "desktop" units (half width ≈ 6.7): [x, y, scale]
   const P = {
@@ -611,8 +796,9 @@ if (BT_LITE) {
     about:    { s: [-7.4, -2.6, .6], k: [7.6, 3.4, .5] },
     contact:  { s: [8.6, -2.2, .7], k: [-8.6, 2.8, .55] },
     cta:      { s: [-5.8, .2, .75], k: [-2.6, -3.6, .45] },
-    // celular em pé: a argola fica no espaço livre perto da base
-    heroM:    { s: [9.5, 2, .7],    k: [2.7, -2.6, .95] },
+    // Início: mola deitada, com as capas refletidas (tilt = inclinação)
+    open:     { s: [3.35, -1.6, .85], k: [-10.5, -4, .6], tilt: 1.44 },
+    openM:    { s: [.5, -2.9, 1.5],   k: [12, -4, .6], tilt: 1.44 },
     ctaM:     { s: [8.5, .6, .8],   k: [2.7, -1.9, .8] }
   };
   /* As peças desviam do texto: a posição de cada seção é só o ponto de partida. A cada instante mede o texto visível
@@ -665,9 +851,10 @@ if (BT_LITE) {
     return true;
   };
   // devolve o alvo [x, y] em unidades da cena
-  const dodge = (key, bx, by, scl, obs, now) => {
+  const dodge = (key, bx, by, scl, obs, now, tilt) => {
     const u = innerHeight / 7.567, W = innerWidth, H = innerHeight;
-    const px = W / 2 + bx * u, py = H / 2 - by * u, hw = HALF[key][0] * scl * u, hh = HALF[key][1] * scl * u;
+    const px = W / 2 + bx * u, py = H / 2 - by * u, tl = key === 's' && mirror, sn = Math.abs(Math.sin(tilt)), cs = Math.abs(Math.cos(tilt));
+    const hw = (tl ? 1.8 * cs + 3.25 * sn : HALF[key][0]) * scl * u, hh = (tl ? 3.25 * cs + 1.8 * sn : HALF[key][1]) * scl * u;
     const st = Math.max(20, W / 48), nx = now && W / 2 + now[0] * u, ny = now && H / 2 - now[1] * u;
     let best = null, cost = Infinity;
     for (const [i, j, d] of spots) {
@@ -680,8 +867,9 @@ if (BT_LITE) {
     obs.push([best[0] - hw, best[1] - hh, best[0] + hw, best[1] + hh]);
     return [(best[0] - W / 2) / u, (H / 2 - best[1]) / u];
   };
-  const start = P[scene] || P.hero;
-  const cur3 = { s: start.s[2], k: start.k[2] };
+  if (mirror) { P.hero = P.open; P.heroM = P.openM; }
+  const start = (innerWidth < innerHeight && P[scene + 'M']) || P[scene] || P.hero;
+  const cur3 = { s: start.s[2], k: start.k[2], tilt: start.tilt || -.25 };
   const pos = { s: null, k: null }, goal = { s: null, k: null };
   let seen = '', seenAt = 0;
   let aspect = 1, mx = 0, my = 0, lastY = scrollY, vel = 0;
@@ -694,6 +882,7 @@ if (BT_LITE) {
 
   const clock = new THREE.Clock();
   function frame() {
+    if (document.documentElement.classList.contains('fly-out')) return requestAnimationFrame(frame);
     const t = clock.getElapsedTime();
     const halfW = Math.tan(THREE.MathUtils.degToRad(17.5)) * 12 * aspect;
     const fx = halfW / 6.7, fs = THREE.MathUtils.clamp(aspect / 1.6, .42, 1);
@@ -703,7 +892,7 @@ if (BT_LITE) {
     if (reduce || !goal.s || (sig !== seen && ms - seenAt > 110) || ms - seenAt > 900) {
       seen = sig; seenAt = ms;
       const obs = obstacles();
-      ['s', 'k'].forEach(key => { goal[key] = dodge(key, tgt[key][0] * fx * wide, tgt[key][1], tgt[key][2] * fs, obs, goal[key]); });
+      ['s', 'k'].forEach(key => { goal[key] = dodge(key, tgt[key][0] * fx * wide, tgt[key][1], tgt[key][2] * fs, obs, goal[key], tgt.tilt || -.25); });
     }
     ['s', 'k'].forEach(key => {
       cur3[key] += (tgt[key][2] - cur3[key]) * ease;
@@ -714,9 +903,16 @@ if (BT_LITE) {
     vel += ((scrollY - lastY) - vel) * .1; lastY = scrollY;
     const squash = THREE.MathUtils.clamp(vel * .004, -.18, .18);
 
-    spring.position.set(pos.s[0], pos.s[1], 0);
+    arm.position.set(pos.s[0], pos.s[1], 0);
     spring.scale.set(cur3.s * fs, cur3.s * fs * (1 + squash), cur3.s * fs);
-    spring.rotation.set(.35 + my * .3, t * .5 + mx * .6, -.25);
+    if (mirror) {
+      cur3.tilt += ((tgt.tilt || -.25) - cur3.tilt) * ease;
+      arm.rotation.set(.3 + my * .25, mx * .3, cur3.tilt); spring.rotation.y = t * .35;
+      const u = mirror.uniforms, want = worksOn && (scene === 'hero' || scene === 'cta') ? 1 : 0;
+      u.amt.value += (want - u.amt.value) * (reduce ? 1 : .05); if (u.amt.value < .004) u.amt.value = 0;
+      arm.updateMatrixWorld(); u.ring.value.setFromMatrix4(arm.matrixWorld).transpose(); u.lay.value = cur3.tilt > .6 ? 1 : 0;
+      u.shift.value = t * .16 + mx * .5 + scrollY * .0016;
+    } else spring.rotation.set(.35 + my * .3, t * .5 + mx * .6, -.25);
 
     knot.position.set(pos.k[0], pos.k[1], 0);
     knot.scale.setScalar(cur3.k * fs);

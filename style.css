@@ -92,7 +92,7 @@ header.top {
 .lede strong { font-weight: 600; }
 
 /* Marquee */
-.marquee { overflow: hidden; border-block: 1px solid var(--line); padding-block: 22px; white-space: nowrap; }
+.marquee { overflow: hidden; border-block: 1px solid var(--line); padding-block: 22px; white-space: nowrap; background: var(--bg); transition: background-color .8s var(--ease); } /* com fundo: a mola passa por trás da fita */
 .marquee .track { display: inline-flex; gap: 48px; animation: slide 38s linear infinite; font-size: clamp(34px, 6vw, 86px); letter-spacing: -.035em; font-weight: 500; }
 .marquee .track span { display: inline-flex; align-items: center; gap: 48px; }
 .marquee .track span::after { content: ""; width: .42em; height: .42em; border-radius: 50%;
@@ -623,3 +623,12 @@ a.card { text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { .mnav[open], .mnav.out, .mnav-links a > span { animation: none; } .nextp-in *, .nextp-pic { transition: none; } }
 /* telas bem estreitas (até 370px): estes blocos passavam da largura */
 @media (max-width: 370px) { .vw-tools { flex-wrap: wrap; } .dl-title { flex-direction: column-reverse; align-items: flex-start; } }
+/* Início no celular: texto no alto, para a mola com os projetos aparecer embaixo já na primeira tela */
+@media (max-width: 860px) and (orientation: portrait) { .hero { align-content: start; padding-block: 104px 210px; } .hero .hero-inner { gap: 16px; } .hero .lede { margin-top: 8px; } }
+/* Capa que vira página: a capa clicada cresce até a tela toda (.fly) e pousa no topo do case. Ver "fly" no app.js */
+.fly { position: fixed; inset: 0; z-index: 9999; overflow: hidden; pointer-events: none; background: #1d1d1d; contain: strict; }
+.fly img { position: absolute; transform-origin: 0 0; max-width: none; width: max(100vw, 80vh); height: max(125vw, 100vh); left: calc(50vw - max(50vw, 40vh)); top: calc((100vh - max(125vw, 100vh)) * .25); }
+.fly-in .ap-icon, .fly-in .dl-clover { animation: none; visibility: hidden; }
+.fly-hold [data-split] .w span { animation-play-state: paused; }
+.fly-done .ap-icon, .fly-done .dl-clover, .cs.fly-to { animation: none; }
+.card, .nextp-in, .case-link { -webkit-tap-highlight-color: transparent; }
