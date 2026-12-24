@@ -1139,7 +1139,7 @@
     seen.add(o);
     for (const k of Object.keys(o)) {
       const v = o[k];
-      if (typeof v === 'string') { if (Array.isArray(o) || !SKIP.test(k)) { const t = tr(v); if (t != null) o[k] = t; } }
+      if (typeof v === 'string') { if (Array.isArray(o) ? !(k == 0 && o.length > 2 && /^[a-z0-9-]+$/.test(v)) : !SKIP.test(k)) { const t = tr(v); if (t != null) o[k] = t; } }
       else if (!SKIP.test(k) || Array.isArray(v) && v.some(x => typeof x === 'object')) walk(v);
     }
   };
