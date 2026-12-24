@@ -627,7 +627,8 @@ a.card { text-decoration: none; }
 @media (max-width: 860px) and (orientation: portrait) { .hero { align-content: start; padding-block: 104px 210px; } .hero .hero-inner { gap: 16px; } .hero .lede { margin-top: 8px; } }
 /* Capa que vira página: a capa clicada cresce até a tela toda (.fly) e pousa no topo do case. Ver "fly" no app.js */
 .fly { position: fixed; inset: 0; z-index: 9999; overflow: hidden; pointer-events: none; background: #1d1d1d; contain: strict; }
-.fly img { position: absolute; transform-origin: 0 0; max-width: none; width: max(100vw, 80vh); height: max(125vw, 100vh); left: calc(50vw - max(50vw, 40vh)); top: calc((100vh - max(125vw, 100vh)) * .25); }
+.fly img { position: absolute; transform-origin: 0 0; max-width: none; width: max(100vw, 80vh); height: max(125vw, 100vh); left: calc(50vw - max(50vw, 40vh)); top: calc((100vh - max(125vw, 100vh)) * var(--y, .5)); object-fit: cover; object-position: 50% 50%; }
+.fly.bw img:first-child { filter: grayscale(1) contrast(1.05); object-position: 50% 20%; }
 .fly-in .ap-icon, .fly-in .dl-clover { animation: none; visibility: hidden; }
 .fly-hold [data-split] .w span { animation-play-state: paused; }
 .fly-done .ap-icon, .fly-done .dl-clover, .cs.fly-to { animation: none; }

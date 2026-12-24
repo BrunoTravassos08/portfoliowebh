@@ -6,7 +6,7 @@
 <style>.tr-wait body{opacity:0}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>/* capa que vira página: recria a capa cheia deixada pela página anterior (ver "fly" no app.js) */
-(function(){try{var k='bt-fly',f=JSON.parse(sessionStorage.getItem(k));sessionStorage.removeItem(k);if(!f||Date.now()-f.t>8000||!/^img\/[\w.\/-]+$/.test(f.src))return;var h=document.documentElement,o=document.createElement('div'),i=new Image();o.className='fly';o.setAttribute('aria-hidden','true');o.style.animation='fly-off .3s 4s forwards';i.alt='';i.decoding='sync';i.src=f.src;o.appendChild(i);h.classList.add('fly-in','fly-hold');h.appendChild(o);setTimeout(function(){h.classList.remove('fly-in','fly-hold')},4000)}catch(e){}})()</script>
+(function(){try{var k='bt-fly',f=JSON.parse(sessionStorage.getItem(k));sessionStorage.removeItem(k);if(!f||Date.now()-f.t>8000||!/^img\/[\w.\/-]+$/.test(f.src))return;var h=document.documentElement,o=document.createElement('div'),i=new Image();o.className='fly'+(f.bw?' bw':'');o.style.setProperty('--y',+f.y||0);o.setAttribute('aria-hidden','true');o.style.animation='fly-off .3s 4s forwards';i.alt='';i.decoding='sync';i.src=f.src;o.appendChild(i);h.classList.add('fly-in','fly-hold');h.appendChild(o);setTimeout(function(){h.classList.remove('fly-in','fly-hold')},4000)}catch(e){}})()</script>
 <style>@keyframes fly-off{to{opacity:0;visibility:hidden}}</style>
 <title>App · Bruno Travassos</title>
 <meta name="description" content="Sites, apps e sistemas desenhados por Bruno Travassos, tela por tela.">
@@ -28,9 +28,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=20261224e">
+<link rel="stylesheet" href="style.css?v=20261224f">
 <link rel="stylesheet" href="blocko.css?v=20261112b">
-<link rel="stylesheet" href="app.css?v=20261224e">
+<link rel="stylesheet" href="app.css?v=20261224f">
 <link rel="stylesheet" href="tools.css?v=20261213b">
 <style>:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); } body { margin: 0; } [hidden] { display: none !important; }</style>
 </head>
@@ -162,9 +162,9 @@
 </dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-<script src="data.js?v=20261222b" defer></script>
-<script src="i18n.js?v=20261224e" defer></script>
+<script src="data.js?v=20261224f" defer></script>
+<script src="i18n.js?v=20261224f" defer></script>
 <script src="appcase.js?v=20261213r" defer></script>
-<script src="app.js?v=20261224e" defer></script>
+<script src="app.js?v=20261224f" defer></script>
 </body>
 </html>

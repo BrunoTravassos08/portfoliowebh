@@ -525,20 +525,23 @@ if (BT_LITE) {
     let busy = false;
     const clean = () => { busy = false; document.querySelectorAll('.fly').forEach(o => o.remove()); root.classList.remove('fly-in', 'fly-hold', 'fly-out'); };
 
-    const grow = async (from, face, cover, host) => { // from: moldura clicada; face: a imagem que está à vista nela
+    // o que aparece na tela cheia: a primeira foto do card (logo em cores ou retrato em P&B); o preview só entra se não houver foto
+    const front = p => ({ src: `img/${p.photo || p.slides[0]}.webp`, bw: !!p.photo && !p.photoLogo, y: p.photoY === undefined ? (p.photo && !p.photoLogo ? .2 : .5) : p.photoY });
+    const dress = (ov, f) => { ov.classList.toggle('bw', !!f.bw); ov.style.setProperty('--y', f.y); };
+
+    const grow = async (from, face, f, host) => { // from: moldura clicada; face: a imagem que está à vista nela
       const ov = document.createElement('div'); ov.className = 'fly'; ov.setAttribute('aria-hidden', 'true'); ov.style.visibility = 'hidden';
-      const big = layer(ov, cover), look = face && face.currentSrc && face.currentSrc !== big.src ? layer(ov, face.currentSrc) : null;
+      dress(ov, f);
+      const big = layer(ov, f.src), look = face && face.currentSrc && face.currentSrc !== big.src ? layer(ov, face.currentSrc) : null;
       host.append(ov);
       await wait(big.decode(), 300);
       const r = from.getBoundingClientRect(), rad = radius(from, r), y = face ? 0 : .5;
-      const gray = face && /grayscale\(1\)/.test(getComputedStyle(face).filter);
-      if (look) { look.style.objectFit = 'cover'; look.style.objectPosition = getComputedStyle(face).objectPosition; if (gray) look.style.filter = 'grayscale(1)'; }
+      if (look) Object.assign(look.style, { objectFit: 'cover', objectPosition: getComputedStyle(face).objectPosition, filter: getComputedStyle(face).filter });
       ov.style.visibility = ''; root.classList.add('fly-out'); // o 3D descansa enquanto a capa cresce
       await tween(520, t => {
         const k = ease(t);
         frameAt(ov, r, rad, k); imgAt(big, r, .8, y, k);
-        if (look) { imgAt(look, r, .8, y, k); look.style.opacity = 1 - ramp(t, .05, .6); }
-        else if (gray) big.style.filter = t < 1 ? `grayscale(${1 - ramp(t, 0, .7)})` : '';
+        if (look) { imgAt(look, r, .8, y, k); look.style.opacity = 1 - ramp(t, 0, .35); }
       });
       return ov;
     };
@@ -553,6 +556,7 @@ if (BT_LITE) {
       addEventListener('wheel', end, { once: true, passive: true }); addEventListener('touchmove', end, { once: true, passive: true });
       if (r && shown(r) && innerHeight - r.top > Math.min(160, r.height * .4)) {
         const rad = radius(target, r), ar = r.width / r.height;
+        const at = pic ? parseFloat(getComputedStyle(pic).objectPosition.split(' ')[1]) / 100 : .5;
         let ic = null;
         if (pic && pic.currentSrc !== big.src) {
           const W = Math.max(innerWidth, innerHeight * ar), ps = getComputedStyle(pic); ic = layer(ov, pic.currentSrc);
@@ -561,7 +565,7 @@ if (BT_LITE) {
         target.style.visibility = 'hidden';
         await tween(720, t => {
           const k = 1 - ease(t);
-          frameAt(ov, r, rad, k); imgAt(big, r, .8, .5, k);
+          frameAt(ov, r, rad, k); imgAt(big, r, .8, ic ? .5 : at, k);
           if (ic) { imgAt(ic, r, ar, .5, k); ic.style.opacity = ramp(t, .22, .55); }
         });
       } else {
@@ -599,11 +603,11 @@ if (BT_LITE) {
         e.preventDefault(); e.stopPropagation();
         if (busy) return;
         busy = true;
-        const cover = `img/${p.slides[0]}.webp`, href = el.href || p.page, [from, face] = origin(el, p);
+        const f = front(p), href = el.href || p.page, [from, face] = origin(el, p);
         let ov;
-        try { ov = await grow(from, face, cover, cs && cs.open ? cs : root); } catch (_) {}
+        try { ov = await grow(from, face, f, cs && cs.open ? cs : root); } catch (_) {}
         if (stay) return ov ? sheet(ov, p) : (clean(), openCase(p));
-        try { if (ov) sessionStorage.setItem('bt-fly', JSON.stringify({ src: cover, t: Date.now() })); } catch (_) {}
+        try { if (ov) sessionStorage.setItem('bt-fly', JSON.stringify({ ...f, t: Date.now() })); } catch (_) {}
         location.href = href;
         setTimeout(clean, 6000); // a página não abriu: devolve a tela
       }, true);
@@ -611,7 +615,7 @@ if (BT_LITE) {
       const ready = new Set();
       const warm = e => {
         const hit = find(e.target); if (!hit || !hit[1] || ready.has(hit[1].id)) return;
-        ready.add(hit[1].id); new Image().src = `img/${hit[1].slides[0]}.webp`;
+        ready.add(hit[1].id); new Image().src = front(hit[1]).src;
         if (hit[0].href) { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = hit[0].href; document.head.append(l); }
       };
       document.addEventListener('pointerover', warm, { passive: true }); document.addEventListener('pointerdown', warm, { passive: true });

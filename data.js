@@ -551,7 +551,7 @@ window.SITE = {
     },
     {
       id: 'blocko', added: '2026-10-24',
-      photo: 'foto-blocko',
+      photo: 'foto-blocko', photoY: .06,
       photoLogo: true,
       page: 'blocko.html',           // card abre a página do case em vez dos slides
       name: 'Blocko',
@@ -611,7 +611,7 @@ window.SITE = {
     },
     {
       id: 'thiago-guerra', added: '2026-10-24',
-      photo: 'foto-thiago',            // foto do card; a capa aparece ao passar o mouse
+      photo: 'foto-thiago', photoY: .62,            // foto do card; a capa aparece ao passar o mouse
       name: 'Thiago Guerra',
       role: 'Advogado · Governança e Compliance',
       category: 'Social media',
