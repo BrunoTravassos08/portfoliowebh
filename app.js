@@ -170,6 +170,131 @@ if (BT_LITE) {
     rows.forEach(r => { r.classList.add('pre'); io.observe(r); });
   })();
 
+  /* ---------- serviços (Início): exemplos, "Quero um assim" e a capa que segue o mouse ---------- */
+  (() => {
+    const rows = [...document.querySelectorAll('.svc[data-ex]')];
+    if (!rows.length) return;
+    const VID = (window.BT_VIDEOS || { ALL: [] }).ALL;
+    rows.forEach(li => {
+      const title = li.querySelector('h3').textContent.trim();
+      const ex = li.dataset.ex.split(' ').map(k => {
+        const [id, pic] = k.split(':'), p = S.projects.find(p => p.id === id), v = !p && VID.find(v => v.key === id);
+        return p ? { id, name: p.name, pic: pic || p.slides[0], href: p.page || `projetos.html?p=${id}` } : v && { name: v.name, pic: v.poster.replace(/\.webp$/, ''), href: `videos.html?v=${encodeURIComponent(id)}` };
+      }).filter(Boolean);
+      li.insertAdjacentHTML('beforeend', `
+        ${S.contact.whatsapp ? `<a class="btn svc-go" href="${esc(waLink(EN ? `Hi Bruno! I saw ${title} on your portfolio and I want one like that.` : `Oi, Bruno! Vi ${title} no seu portfólio e quero um assim.`))}" target="_blank" rel="noopener">Quero um assim ${WA}</a>` : ''}
+        <div class="svc-ex">${ex.map(e => `<a href="${e.href}"${e.id ? ` data-id="${e.id}"` : ''}><span><img src="img/${e.pic}.webp" alt="" loading="lazy" decoding="async" width="1080" height="1350"></span>${esc(e.name)}</a>`).join('')}</div>`);
+    });
+    if (reduce || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const box = document.createElement('div');
+    box.className = 'svc-fly'; box.setAttribute('aria-hidden', 'true');
+    document.body.append(box);
+    let row = null, at = 0, pinned = false, timer = 0, raf = 0, x = 0, y = 0, tx = 0, ty = 0, z = 1, mx = 0, my = 0;
+    const links = () => [...row.querySelectorAll('.svc-ex a')];
+    const show = i => {
+      const ls = links(); at = i % ls.length;
+      ls.forEach((l, k) => l.classList.toggle('on', k === at));
+      const im = new Image(); im.alt = ''; im.src = ls[at].querySelector('img').src; im.style.zIndex = ++z;
+      box.append(im); // a capa nova sobe por cima da anterior
+      while (box.children.length > 3) box.firstChild.remove();
+    };
+    const loop = () => {
+      const dx = tx - x, dy = ty - y; x += dx * .14; y += dy * .14;
+      box.style.transform = `translate(${x}px, ${y}px) rotate(${Math.max(-9, Math.min(9, dx * .05))}deg)`;
+      raf = row || Math.abs(dx) + Math.abs(dy) > .5 ? requestAnimationFrame(loop) : 0;
+    };
+    const leave = () => { if (!row) return; links().forEach(l => l.classList.remove('on')); row = null; clearInterval(timer); box.classList.remove('on'); };
+    const move = e => {
+      mx = e.clientX; my = e.clientY;
+      const li = e.target.closest && e.target.closest('.svc[data-ex]');
+      if (!li || e.pointerType !== 'mouse') return leave();
+      // fica ao lado do cursor, do lado que tem espaço, sem sair da tela
+      const w = box.offsetWidth, h = box.offsetHeight;
+      tx = e.clientX < innerWidth * .5 ? e.clientX + 36 : e.clientX - w - 36;
+      const col = li.querySelector('.svc-ex').getBoundingClientRect().left; // na coluna da direita, para antes das miniaturas
+      if (e.clientX >= col) tx = col - w - 24 + (e.clientX - col) * .06;
+      ty = Math.max(12, Math.min(innerHeight - h - 12, e.clientY - h * .5));
+      if (li !== row) {
+        const fresh = !row; leave(); row = li;
+        if (fresh && !raf) { x = tx; y = ty + 40; }
+        show(0); box.classList.add('on');
+        timer = setInterval(() => pinned || show(at + 1), 1300);
+        if (!raf) raf = requestAnimationFrame(loop);
+      }
+      const a = e.target.closest('.svc-ex a'), i = a ? links().indexOf(a) : -1;
+      pinned = i >= 0; if (pinned && i !== at) show(i);
+    };
+    addEventListener('pointermove', move, { passive: true });
+    document.documentElement.addEventListener('pointerleave', leave);
+    addEventListener('scroll', () => { const el = row && document.elementFromPoint(mx, my); if (row && !(el && row.contains(el))) leave(); }, { passive: true });
+    document.addEventListener('click', leave, true);
+  })();
+
+  /* ---------- orçamento em 3 toques: a frase se completa e o terceiro toque abre o WhatsApp ---------- */
+  (() => {
+    const box = document.getElementById('orcamento');
+    if (!box || !S.contact.whatsapp) return box && box.remove();
+    const slots = [...box.querySelectorAll('.slot')], asks = [...box.querySelectorAll('.ask')], end = box.querySelector('.quote-end'), send = end.querySelector('a');
+    send.insertAdjacentHTML('beforeend', ' ' + WA);
+    const pick = [null, null, null];
+    const link = () => waLink(EN
+      ? `Hi Bruno! I saw your portfolio and would like a quote.\n\nI need: ${pick[0]}\nWhen: ${pick[1]}\nBusiness: ${pick[2]}`
+      : `Oi, Bruno! Vi seu portfólio e quero um orçamento.\n\nPreciso de: ${pick[0]}\nPrazo: ${pick[1]}\nNegócio: ${pick[2]}`);
+    const go = n => { // n = pergunta aberta (3 = frase completa)
+      asks.forEach((a, i) => { a.classList.toggle('on', i === n); a.inert = i !== n; });
+      slots.forEach((s, i) => { s.classList.toggle('now', i === n); s.classList.toggle('full', !!pick[i]); s.disabled = !pick[i] && i !== n; });
+      end.hidden = n < 3; box.classList.toggle('done', n === 3);
+      if (n === 3) send.href = link();
+    };
+    asks.forEach((a, i) => a.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      pick[i] = b.textContent.trim();
+      a.querySelectorAll('button').forEach(o => o.setAttribute('aria-pressed', o === b));
+      slots[i].innerHTML = `<span>${esc(pick[i])}</span>`; slots[i].setAttribute('aria-label', pick[i]);
+      const next = pick.indexOf(null);
+      go(next < 0 ? 3 : next);
+      if (next < 0) { window.open(link(), '_blank', 'noopener'); send.focus({ preventScroll: true }); }
+      else if (e.detail === 0) asks[next].querySelector('button').focus({ preventScroll: true }); // teclado: segue para a próxima pergunta
+    }));
+    slots.forEach((s, i) => s.addEventListener('click', () => go(i)));
+    const names = slots.map(s => s.getAttribute('aria-label'));
+    box.querySelector('[data-again]').addEventListener('click', () => {
+      pick.fill(null); slots.forEach((s, i) => { s.innerHTML = ''; s.setAttribute('aria-label', names[i]); });
+      asks.forEach(a => a.querySelectorAll('button').forEach(b => b.removeAttribute('aria-pressed'))); go(0);
+    });
+    go(0);
+  })();
+
+  /* ---------- feed que se monta: os nove posts voam e fecham a grade 3x3 conforme a rolagem ---------- */
+  (() => {
+    const sec = document.querySelector('.feedup');
+    if (!sec || reduce) return;
+    sec.classList.add('live');
+    const grid = sec.querySelector('.feed-grid'), im = [...grid.children];
+    im.forEach(i => { i.loading = 'eager'; });
+    // de onde cada post sai (em larguras e alturas de tela), giro, tamanho e a vez dele de pousar
+    const FROM = [[-.72, -.5, -28, 1.5, 2], [-.3, -.95, 18, 1.2, 5], [.42, -.8, 26, 1.7, 1], [-.95, .1, 22, 1.3, 7], [-.38, .75, -16, 2.1, 0], [.6, .12, -24, 1.4, 4], [-.7, .7, 30, 1.8, 3], [.1, 1, -20, 1.3, 8], [.5, .72, 16, 1.6, 6]];
+    const back = t => { const c = 1.15, u = t - 1; return 1 + (c + 1) * u * u * u + c * u * u; };
+    let now = -1, want = 0, raf = 0;
+    const draw = () => {
+      const W = innerWidth, H = innerHeight;
+      im.forEach((el, i) => {
+        const [fx, fy, r, s, n] = FROM[i], t = Math.min(1, Math.max(0, (now - n * .062) / .5)), k = 1 - back(t);
+        el.style.transform = t === 1 ? '' : `perspective(1200px) translate3d(${fx * W * k}px, ${fy * H * k}px, 0) rotate(${r * k}deg) rotateY(${r * 1.6 * k}deg) scale(${1 + (s - 1) * k})`;
+        el.style.zIndex = t === 1 ? 0 : 9 - n;
+      });
+      grid.classList.toggle('shut', now > .985);
+    };
+    const tick = () => { now += (want - now) * .16; if (Math.abs(want - now) < .0008) now = want; draw(); raf = now === want ? 0 : requestAnimationFrame(tick); };
+    const read = () => {
+      const r = sec.getBoundingClientRect(), H = innerHeight;
+      // começa quando a seção entra na tela e fecha um pouco antes de ela soltar
+      want = Math.min(1, Math.max(0, (H * .75 - r.top) / (r.height - H + H * .75 - H * .3)));
+      if (now < 0) { now = want; draw(); } else if (want !== now && !raf) raf = requestAnimationFrame(tick);
+    };
+    addEventListener('scroll', read, { passive: true }); addEventListener('resize', () => { now = -1; read(); }); read();
+  })();
+
   /* ---------- menu de cima: some ao descer, volta ao subir ---------- */
   (() => {
     const head = document.querySelector('header.top'), root = document.documentElement;
@@ -655,12 +780,13 @@ if (BT_LITE) {
         const pic = el.querySelector('.pic'), face = pic.querySelector('.face'), open = el.matches(':hover') && matchMedia('(hover: hover)').matches || el.matches(':focus-visible');
         return [pic, face && !open ? face : pic.querySelector('img:not(.face)')];
       }
+      if (el.matches('.svc-ex a')) return [el.querySelector('span'), el.querySelector('img')];
       if (el.matches('.nextp-in')) return [el.querySelector('.nextp-pic'), el.querySelector('.nextp-pic img')];
       const all = [...el.closest('.case').querySelectorAll('.slide')].filter(s => { const r = s.getBoundingClientRect(); return shown(r) && r.left > -r.width / 2 && s.querySelector('img'); });
       const s = all.find(s => s.querySelector('img').src.endsWith('/' + p.slides[0] + '.webp')) || all[0];
       return s ? [s, s.querySelector('img')] : [el, null];
     };
-    const LINKS = '.card[data-id], .case-link, .nextp-in';
+    const LINKS = '.card[data-id], .case-link, .nextp-in, .svc-ex a[data-id]';
     const find = t => { const el = t.closest && t.closest(LINKS), id = el && (el.dataset.id || el.closest('[data-id]').dataset.id); return el && [el, S.projects.find(p => p.id === id)]; };
 
     if (!reduce && !BT_LITE) {

@@ -707,3 +707,87 @@ a.card { text-decoration: none; }
   .vw dl { grid-template-columns: 1fr 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .bala-w s, .say-q w, .vw i { transition: none; } }
+
+/* Serviços: exemplos, "Quero um assim" e a capa que segue o mouse */
+.svc h3 { text-wrap: balance; }
+.svc { grid-template-rows: auto 1fr; padding-block: 34px 38px; }
+.svc > p { grid-column: 2; }
+.svc h3 { grid-row: 1; }
+.svc-ex { grid-column: 2; display: flex; gap: 16px; margin-top: 14px; }
+.svc-ex a { width: 104px; text-decoration: none; font-size: 13px; line-height: 1.25; color: var(--mute); transition: color .3s; }
+.svc-ex a > span { display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 5px; background: #1a1a1a; margin-bottom: 8px; }
+.svc-ex img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); transition: filter .4s, transform .9s var(--ease); }
+.svc-ex a.on, .svc-ex a:hover, .svc-ex a:focus-visible { color: var(--fg); }
+.svc-ex a.on img, .svc-ex a:hover img, .svc-ex a:focus-visible img { filter: none; transform: scale(1.05); }
+.svc-go { grid-column: 1; grid-row: 2; align-self: end; justify-self: start; padding: 13px 22px; }
+.svc:hover .svc-go:not(:hover) { background: var(--fg); color: var(--bg); }
+.svc .svc-go:hover { background: transparent; color: var(--fg); }
+#servicos .hint a, .feed-tx a { text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.svc-fly { position: fixed; left: 0; top: 0; z-index: 40; width: clamp(220px, 19vw, 300px); aspect-ratio: 4 / 5; pointer-events: none; opacity: 0; scale: .7; transition: opacity .25s, scale .5s var(--ease); will-change: transform; }
+.svc-fly.on { opacity: 1; scale: 1; }
+.svc-fly img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 8px; animation: svc-in .55s var(--ease) both; box-shadow: 0 24px 60px rgba(0,0,0,.28); }
+@keyframes svc-in { from { clip-path: inset(100% 0 0 0 round 8px); } to { clip-path: inset(0 0 0 0 round 8px); } }
+
+/* Orçamento em 3 toques: uma frase com três lacunas */
+.say-it { margin: 0; font-size: clamp(38px, 5.4vw, 88px); line-height: 1.1; letter-spacing: -.045em; font-weight: 500; min-height: 2.2em; }
+.say-it > span { color: var(--mute); font-weight: 300; }
+.slot { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0 .04em; margin: 0; text-align: left; cursor: pointer; border-radius: 0; box-shadow: inset 0 -2px var(--line); }
+.slot:not(.full) { display: inline-block; width: 2.6em; height: 1em; vertical-align: -.12em; cursor: default; }
+.slot.now { box-shadow: inset 0 -4px var(--fg); }
+.slot.now:not(.full) { animation: slot 1.3s steps(2, jump-none) infinite; }
+@keyframes slot { to { box-shadow: inset 0 -4px var(--line); } }
+.slot > span { display: inline; animation: slot-in .6s var(--ease) both; }
+@keyframes slot-in { from { opacity: 0; filter: blur(12px); } }
+.slot.full:hover { box-shadow: inset 0 -4px var(--fg); }
+.asks { display: grid; margin-top: clamp(28px, 3.6vw, 52px); }
+.ask { grid-area: 1 / 1; visibility: hidden; opacity: 0; transform: translateX(40px); transition: opacity .35s, transform .5s var(--ease), visibility 0s .35s; }
+.ask.on { visibility: visible; opacity: 1; transform: none; transition: opacity .4s .12s, transform .6s var(--ease) .12s; }
+.ask p { margin: 0 0 18px; font-size: 17px; }
+.ask p b { font-weight: 500; color: var(--mute); margin-right: 10px; font-variant-numeric: tabular-nums; }
+.ask > div { display: flex; flex-wrap: wrap; gap: 10px; }
+.ask button { font: inherit; font-size: clamp(17px, 1.6vw, 22px); letter-spacing: -.02em; color: inherit; background: transparent; border: 1px solid color-mix(in srgb, var(--fg) 34%, transparent); border-radius: 999px; padding: 13px 24px; min-height: 52px; cursor: pointer; transition: background-color .25s, color .25s, transform .25s var(--ease); }
+.ask button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+@media (hover: hover) { .ask button:hover { background: var(--fg); color: var(--bg); } }
+.ask button:active { transform: scale(.95); }
+.quote { padding-block: clamp(72px, 8vw, 120px); } .quote .head { margin-bottom: clamp(28px, 3.4vw, 48px); } .quote h2 { font-size: clamp(40px, 5.4vw, 88px); }
+.quote-end { grid-area: 1 / 1; align-self: start; display: flex; flex-wrap: wrap; gap: 12px; animation: slot-in .6s .15s var(--ease) both; }
+.quote-end .btn { font: inherit; cursor: pointer; } .quote-end .btn:not(.solid) { background: transparent; color: inherit; } .quote-end .btn:not(.solid):hover { background: var(--fg); color: var(--bg); }
+
+/* Feed que se monta: a seção segura a tela enquanto os posts pousam na grade */
+.feedup { padding-block: 0; }
+.feed-pin { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 32px clamp(32px, 6vw, 96px); padding-block: 96px; }
+.feedup.live { height: 260svh; }
+.feedup.live .feed-pin { position: sticky; top: 0; height: 100svh; padding-block: 84px 28px; overflow: clip; }
+.feed-tx h2 { font-size: clamp(48px, 6.9vw, 120px); }
+.feed-tx h2 em { display: block; }
+.feed-tx > p:not(.eyebrow) { font-weight: 300; font-size: clamp(17px, 1.5vw, 21px); max-width: 30ch; margin: 26px 0 30px; text-wrap: pretty; }
+.feed-grid { --g: 4px; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--g); width: min(44vw, calc((100svh - 124px) * .75)); position: relative; margin-right: clamp(0px, 5vw, 84px); }
+.feed-grid img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 6px; transition: border-radius .5s; position: relative; will-change: transform; }
+.feed-grid.shut img { border-radius: 0; will-change: auto; }
+
+@media (max-width: 860px) {
+  .svc > p, .svc-ex, .svc-go { grid-column: 1; grid-row: auto; }
+  .svc-ex { gap: 10px; margin-top: 10px; }
+  .svc-ex a { flex: 0 0 calc((100% - 20px) / 3); width: auto; min-width: 0; }
+  .svc-ex img { filter: none; }
+  .svc-go { order: 3; margin-top: 12px; }
+  .say-it { min-height: 3.3em; }
+  .ask button { padding: 11px 18px; min-height: 48px; }
+  .feed-pin { grid-template-columns: minmax(0, 1fr); gap: 22px; justify-items: center; }
+  .feedup.live { height: 230svh; }
+  .feedup.live .feed-pin { align-content: center; padding-block: 64px 20px; }
+  .feed-tx { justify-self: stretch; }
+  .feed-tx h2 { font-size: clamp(42px, 12.4vw, 88px); } .feed-tx .eyebrow { margin-bottom: 10px; }
+  .feed-tx > p:not(.eyebrow) { margin: 12px 0 0; font-size: 16px; } .feed-tx .btn { display: none; }
+  .feed-grid { margin-right: 0; width: min(100%, calc((100svh - 296px) * .75)); }
+}
+/* Projetos no celular: duas colunas */
+@media (max-width: 620px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; }
+  .card { gap: 10px; align-content: start; }
+  .card .meta { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+  .card h3 { font-size: 18px; line-height: 1.12; } .card .meta span { font-size: 13px; line-height: 1.3; } .card .meta .cat { display: none; }
+  .card .pic .n, .card .pic .peek { display: none; }
+  .card .pic .new-badge { top: 8px; left: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .slot, .slot > span { animation: none !important; } .ask { transition: none; } }
