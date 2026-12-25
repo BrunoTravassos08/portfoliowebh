@@ -411,6 +411,18 @@ window.SITE = {
   },
   projects: [
     {
+      id: 'jc-consultoria', added: '2026-12-25',
+      photo: 'foto-jc',              // símbolo no card; a capa aparece ao passar o mouse
+      photoLogo: true,
+      name: 'JC Consultoria',
+      role: 'Rebranding · Consultoria automotiva',
+      category: 'Identidade visual',
+      featured: false,
+      summary: 'Rebranding para uma consultoria automotiva de Pernambuco que encontra, vistoria e aprova o carro antes da compra. Três logos com engrenagem deram lugar a um símbolo só: o J é um visto, e o C fecha em blocos, como uma análise chegando a 100%. O sistema inclui paleta, tipografia, versões da logo e estudos de aplicação em uniforme, laudo, cartão e carro.',
+      tags: ['Identidade visual', 'Rebranding', 'Logo'],
+      slides: ['jc1', 'jc2', 'jc3', 'jc4', 'jc5', 'jc6', 'jc7', 'jc8', 'jc9', 'jc10']
+    },
+    {
       id: 'reborn', added: '2026-12-22', photo: 'apps/reborn/icon', photoLogo: true, page: 'app.html?a=reborn',
       name: 'Reborn Tank', role: 'Site de download e launcher de jogo', category: 'Webdesign', featured: false,
       summary: 'Webdesign e desenvolvimento do site do Reborn Tank, servidor de DDTank: downloads para Android, Windows e macOS, passo a passo de instalação por sistema e, no celular, o aparelho do jogador já em destaque. Inclui o design do launcher para PC.',
