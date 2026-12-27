@@ -422,7 +422,7 @@ window.SITE = {
       tags: ['Identidade visual', 'Naming', 'Logo'],
       slides: ['alh1', 'alh2', 'alh3', 'alh4', 'alh5', 'alh6', 'alh7', 'alh8', 'alh9'],
       // apresentação completa (16:9): na ficha, entra no lugar dos slides verticais
-      deck: ['alhures/id01', 'alhures/id02', 'alhures/id03', 'alhures/id04', 'alhures/id05', 'alhures/id06', 'alhures/id07', 'alhures/id08', 'alhures/id09', 'alhures/id10', 'alhures/id11', 'alhures/id12', 'alhures/id13', 'alhures/id14', 'alhures/id15', 'alhures/id16', 'alhures/id17', 'alhures/id18', 'alhures/id19', 'alhures/id20', 'alhures/id21', 'alhures/id22', 'alhures/id23', 'alhures/id24'],
+      deck: ['alhures/id01', 'alhures/id02', 'alhures/id03', 'alhures/id04', 'alhures/id05', 'alhures/id06', 'alhures/id07', 'alhures/id08', 'alhures/id09', 'alhures/id10', 'alhures/id11', 'alhures/id12', 'alhures/id13', 'alhures/id14', 'alhures/id15', 'alhures/id16', 'alhures/id17', 'alhures/id18', 'alhures/id19', 'alhures/id20', 'alhures/id21', 'alhures/id22', 'alhures/id23'],
       deckPdf: 'docs/alhures-identidade-visual.pdf'
     },
     {
