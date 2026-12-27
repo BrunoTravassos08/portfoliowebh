@@ -574,6 +574,28 @@ if (BT_LITE) {
      de apresentação (slides soltos) e os posts publicados como capas (slides "grNN-k" viram
      um post). Clicar numa capa abre só aquele post no lightbox. */
   let cs = null;
+  // logos animadas da ficha: clique toca do começo, com som; ao terminar, volta ao estado inicial
+  const armFilms = root => {
+    const els = [...root.querySelectorAll('.cs-film')], fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const rest = el => {
+      const v = el.querySelector('video'); el.classList.remove('playing'); v.controls = false; v.muted = true; v.loop = true;
+      if (v.hasAttribute('data-auto')) { v.currentTime = 0; v.play().catch(() => {}); vio && vio.observe(v); } else v.load();
+    };
+    els.forEach(el => {
+      const v = el.querySelector('video');
+      el.querySelector('[data-film]').addEventListener('click', () => {
+        els.forEach(o => { if (o !== el && o.classList.contains('playing')) rest(o); });
+        vio && vio.unobserve(v);
+        el.classList.add('playing'); v.controls = true; v.muted = false; v.loop = false; v.currentTime = 0;
+        v.play().catch(() => {}); v.focus({ preventScroll: true });
+      });
+      v.addEventListener('ended', () => rest(el));
+      if (fine && !reduce && !v.hasAttribute('data-auto')) {
+        el.addEventListener('mouseenter', () => { if (!el.classList.contains('playing')) v.play().catch(() => {}); });
+        el.addEventListener('mouseleave', () => { if (!el.classList.contains('playing')) v.load(); });
+      }
+    });
+  };
   function openCase(c) {
     if (!lb) return;
     const { deck: loose, posts } = groupsOf(c), deck = c.deck || loose; // `deck` no data.js = apresentação completa em 16:9
@@ -591,10 +613,11 @@ if (BT_LITE) {
     }
     if (cs.open) cs.querySelectorAll('video').forEach(v => { vio && vio.unobserve(v); v.pause(); });
     cs._c = c; cs._posts = posts; lastSeen.set(c);
-    const arts = c.slides.length, wa = S.contact && S.contact.whatsapp;
+    const films = c.films || [], arts = c.slides.length, wa = S.contact && S.contact.whatsapp;
     const stats = [deck.length && [deck.length, deck.length > 1 ? 'slides de apresentação' : 'slide de apresentação'],
       posts.length && [posts.length, posts.length > 1 ? 'posts publicados' : 'post publicado'],
-      posts.length && [arts, 'artes no total']].filter(Boolean);
+      posts.length && [arts, 'artes no total'],
+      films.length && [films.length, films.length > 1 ? 'logos animadas' : 'logo animada']].filter(Boolean);
     cs.innerHTML = `
       <div class="cs-top"><span>BRUNO <b>TRAVASSOS</b></span><span class="cs-crumb">Case · ${esc(c.category)}</span>
         <button class="cs-x" type="button" aria-label="Fechar o case">${icon('M6 6l12 12M18 6 6 18')}</button></div>
@@ -605,6 +628,13 @@ if (BT_LITE) {
             <dl class="cs-stats">${stats.map(([n, k]) => `<div><dt>${String(n).padStart(2, '0')}</dt><dd>${k}</dd></div>`).join('')}</dl></div>
         </header>
         ${deck.length ? `<section class="cs-sec"><h3 class="cs-h">Apresentação <span>${posts.length ? 'o projeto em poucos slides' : 'arraste e confira'}</span></h3><div class="carousel cs-deck${c.deck ? ' cs-wide' : ''}"></div>${c.deckPdf ? `<p class="cs-pdf"><a class="btn" href="${esc(c.deckPdf)}" target="_blank" rel="noopener">Abrir em PDF ${icon(OUT)}</a></p>` : ''}</section>` : ''}
+        ${films.length ? `<section class="cs-sec"><h3 class="cs-h">Logo animada <span>clique para ver com som</span></h3>
+          <ul class="cs-films">${films.map((f, i) => `
+            <li class="cs-film"><div class="cs-film-m">
+              <video src="img/${f.src}.mp4" poster="img/${f.src}.webp" muted loop playsinline preload="none"${i || reduce ? '' : ' data-auto'} width="1920" height="1080" aria-label="${esc(f.name)}"></video>
+              <button type="button" class="vid-play" data-film aria-label="Assistir ${esc(f.name)} com som"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button>
+              <time>${f.time}</time></div>
+              <h4>${esc(f.name)}</h4><p>${esc(f.note)}</p></li>`).join('')}</ul></section>` : ''}
         ${posts.length ? `<section class="cs-sec"><h3 class="cs-h">Posts publicados <span>clique em um post para ver o carrossel</span></h3>
           <div class="cs-posts">${posts.map((p, i) => `
             <button class="cs-post" type="button" data-post="${i}" aria-label="Ver o post ${esc(p.title)}, ${p.slides.length} slides">
@@ -624,7 +654,7 @@ if (BT_LITE) {
       </div>`;
     const deckHost = cs.querySelector('.cs-deck');
     if (deckHost) carousel(deckHost, { ...c, slides: deck });
-    watch(cs);
+    watch(cs); armFilms(cs);
     if (wpp) cs.append(wpp);
     if (!cs.open) cs.showModal();
     cs.scrollTop = 0;

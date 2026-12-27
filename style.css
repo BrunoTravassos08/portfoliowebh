@@ -534,6 +534,19 @@ a.card { text-decoration: none; }
 .cs-wide .slide { aspect-ratio: 16 / 9; }
 .cs-pdf { margin: 22px 0 0; }
 .cs-pdf .btn svg { width: 16px; height: 16px; }
+.cs-films { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 2.6vw, 40px) clamp(14px, 1.6vw, 24px); }
+.cs-film:first-child { grid-column: 1 / -1; }
+.cs-film-m { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px; background: #fff; }
+.cs-film-m video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cs-film-m time { position: absolute; right: 10px; bottom: 10px; z-index: 1; background: rgba(20,20,20,.72); color: #f3f3f3; font-size: 12px; padding: 3px 9px; border-radius: 999px; font-variant-numeric: tabular-nums; pointer-events: none; }
+.cs-film .vid-play { place-items: end start; padding: 12px; }
+.cs-film .vid-play svg { width: 48px; height: 48px; padding: 13px 11px 13px 15px; background: #1d1d1d; color: #f3f3f3; }
+.cs-film:hover .vid-play svg { transform: scale(1.1); }
+.cs-film .vid-play:focus-visible { outline-color: #1d1d1d; }
+.cs-film.playing .vid-play, .cs-film.playing time { display: none; }
+.cs-film h4 { margin: 14px 0 4px; font-size: clamp(18px, 1.4vw, 22px); letter-spacing: -.03em; font-weight: 500; line-height: 1.1; }
+.cs-film p { margin: 0; font-size: 14px; font-weight: 300; color: var(--mute); text-wrap: pretty; }
+@media (max-width: 700px) { .cs-films { grid-template-columns: minmax(0, 1fr); } }
 .cs-posts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 42vw), 1fr)); gap: clamp(12px, 1.6vw, 22px); }
 .cs-post { border: 0; padding: 0; background: none; color: inherit; text-align: left; cursor: pointer; font: inherit; display: grid; gap: 12px; min-width: 0; }
 .cs-cover { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 6px; background: #1a1a1a; }

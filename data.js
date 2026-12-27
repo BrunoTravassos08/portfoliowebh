@@ -423,7 +423,14 @@ window.SITE = {
       slides: ['alh1', 'alh2', 'alh3', 'alh4', 'alh5', 'alh6', 'alh7', 'alh8', 'alh9'],
       // apresentação completa (16:9): na ficha, entra no lugar dos slides verticais
       deck: ['alhures/id01', 'alhures/id02', 'alhures/id03', 'alhures/id04', 'alhures/id05', 'alhures/id06', 'alhures/id07', 'alhures/id08', 'alhures/id09', 'alhures/id10', 'alhures/id11', 'alhures/id12', 'alhures/id13', 'alhures/id14', 'alhures/id15', 'alhures/id16', 'alhures/id17', 'alhures/id18', 'alhures/id19', 'alhures/id20', 'alhures/id21', 'alhures/id22', 'alhures/id23'],
-      deckPdf: 'docs/alhures-identidade-visual.pdf'
+      deckPdf: 'docs/alhures-identidade-visual.pdf',
+      // logos animadas (16:9, com som): a primeira fica em destaque e roda sozinha, muda; as outras tocam ao passar o mouse ou clicar
+      films: [
+        { src: 'videos/alhures-volta-ao-mundo', name: 'Volta ao mundo', note: 'O h passa por sete países, vira o nome e pula para o lugar.', time: '0:08' },
+        { src: 'alhures/logo-mundo-troca', name: 'O mundo troca', note: 'O h fica parado e o cenário muda em volta.', time: '0:06' },
+        { src: 'alhures/logo-passeio', name: 'O passeio', note: 'O h anda sobre as letras e volta para casa.', time: '0:07' },
+        { src: 'alhures/logo-dicionario', name: 'O dicionário', note: 'As páginas viram até chegar no verbete.', time: '0:05' }
+      ]
     },
     {
       id: 'jc-consultoria', added: '2026-12-25',
