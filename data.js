@@ -420,7 +420,10 @@ window.SITE = {
       featured: false,
       summary: 'Rebranding para uma consultoria automotiva de Pernambuco que encontra, vistoria e aprova o carro antes da compra. Três logos com engrenagem deram lugar a um símbolo só: o J é um visto, e o C fecha em blocos, como uma análise chegando a 100%. O sistema inclui paleta, tipografia, versões da logo e estudos de aplicação em uniforme, laudo, cartão e carro.',
       tags: ['Identidade visual', 'Rebranding', 'Logo'],
-      slides: ['jc1', 'jc2', 'jc3', 'jc4', 'jc5', 'jc6', 'jc7', 'jc8', 'jc9', 'jc10']
+      slides: ['jc1', 'jc2', 'jc3', 'jc4', 'jc5', 'jc6', 'jc7', 'jc8', 'jc9', 'jc10'],
+      // apresentação completa (16:9): na ficha, entra no lugar dos slides verticais
+      deck: ['jc/id01', 'jc/id02', 'jc/id03', 'jc/id04', 'jc/id05', 'jc/id06', 'jc/id07', 'jc/id08', 'jc/id09', 'jc/id10', 'jc/id11', 'jc/id12', 'jc/id13', 'jc/id14', 'jc/id15', 'jc/id16'],
+      deckPdf: 'docs/jc-consultoria-identidade-visual.pdf'
     },
     {
       id: 'reborn', added: '2026-12-22', photo: 'apps/reborn/icon', photoLogo: true, page: 'app.html?a=reborn',

@@ -530,6 +530,10 @@ a.card { text-decoration: none; }
 .cs-sec { padding-top: clamp(36px, 5vw, 64px); }
 .cs-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin: 0 0 22px; font-size: clamp(24px, 2.6vw, 34px); font-weight: 600; letter-spacing: -.03em; }
 .cs-h span { font-size: 14px; font-weight: 300; color: var(--mute); letter-spacing: 0; }
+.cs-wide .rail { grid-auto-columns: min(88%, 980px); }
+.cs-wide .slide { aspect-ratio: 16 / 9; }
+.cs-pdf { margin: 22px 0 0; }
+.cs-pdf .btn svg { width: 16px; height: 16px; }
 .cs-posts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 42vw), 1fr)); gap: clamp(12px, 1.6vw, 22px); }
 .cs-post { border: 0; padding: 0; background: none; color: inherit; text-align: left; cursor: pointer; font: inherit; display: grid; gap: 12px; min-width: 0; }
 .cs-cover { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 6px; background: #1a1a1a; }

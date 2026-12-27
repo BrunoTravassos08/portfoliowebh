@@ -576,7 +576,7 @@ if (BT_LITE) {
   let cs = null;
   function openCase(c) {
     if (!lb) return;
-    const { deck, posts } = groupsOf(c);
+    const { deck: loose, posts } = groupsOf(c), deck = c.deck || loose; // `deck` no data.js = apresentação completa em 16:9
     if (!cs) {
       cs = document.createElement('dialog');
       cs.className = 'cs'; cs.setAttribute('aria-label', 'Case do projeto');
@@ -604,7 +604,7 @@ if (BT_LITE) {
           <div><p>${esc(c.summary)}</p><div class="tags">${c.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>
             <dl class="cs-stats">${stats.map(([n, k]) => `<div><dt>${String(n).padStart(2, '0')}</dt><dd>${k}</dd></div>`).join('')}</dl></div>
         </header>
-        ${deck.length ? `<section class="cs-sec"><h3 class="cs-h">Apresentação <span>${posts.length ? 'o projeto em poucos slides' : 'arraste e confira'}</span></h3><div class="carousel cs-deck"></div></section>` : ''}
+        ${deck.length ? `<section class="cs-sec"><h3 class="cs-h">Apresentação <span>${posts.length ? 'o projeto em poucos slides' : 'arraste e confira'}</span></h3><div class="carousel cs-deck${c.deck ? ' cs-wide' : ''}"></div>${c.deckPdf ? `<p class="cs-pdf"><a class="btn" href="${esc(c.deckPdf)}" target="_blank" rel="noopener">Abrir em PDF ${icon(OUT)}</a></p>` : ''}</section>` : ''}
         ${posts.length ? `<section class="cs-sec"><h3 class="cs-h">Posts publicados <span>clique em um post para ver o carrossel</span></h3>
           <div class="cs-posts">${posts.map((p, i) => `
             <button class="cs-post" type="button" data-post="${i}" aria-label="Ver o post ${esc(p.title)}, ${p.slides.length} slides">

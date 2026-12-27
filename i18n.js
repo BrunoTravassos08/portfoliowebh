@@ -760,6 +760,7 @@
     "Gráfico": "Chart",
     "Três ou mais números viram gráfico animado de barras, linha ou pizza.": "Three or more numbers become an animated bar, line or pie chart.",
     "Apresentação": "Presentation",
+    "Abrir em PDF": "Open as PDF",
     "Respostas longas passam em cartões, como num telejornal.": "Long answers play as cards, like a TV newscast.",
     "Tradução": "Translation",
     "A tradução aparece no painel e é lida em voz alta no outro idioma.": "The translation appears on the panel and is read aloud in the other language.",
