@@ -669,8 +669,15 @@ a.card { text-decoration: none; }
 @media (max-width: 860px) and (orientation: portrait) { .hero { align-content: start; padding-block: 104px 210px; } .hero .hero-inner { gap: 16px; } .hero .lede { margin-top: 8px; } }
 /* Capa que vira página: a capa clicada cresce até a tela toda (.fly) e pousa no topo do case. Ver "fly" no app.js */
 .fly { position: fixed; inset: 0; z-index: 9999; overflow: hidden; pointer-events: none; background: #1d1d1d; contain: strict; }
-.fly img { position: absolute; transform-origin: 0 0; max-width: none; width: max(100vw, 80vh); height: max(125vw, 100vh); left: calc(50vw - max(50vw, 40vh)); top: calc((100vh - max(125vw, 100vh)) * var(--y, .5)); object-fit: cover; object-position: 50% 50%; }
-.fly.bw img:first-child { filter: grayscale(1) contrast(1.05); object-position: 50% 20%; }
+.fly img { position: absolute; transform-origin: 0 0; max-width: none; object-fit: cover; object-position: 50% 50%; }
+/* a arte do card (4:5) entra inteira ou com a logo no centro da tela; .ext é o fundo dela continuado para fora (img/abre, 5 x 3 cards) */
+.fly-art { position: absolute; transform-origin: 0 0; --W: min(100vw, 80vh); width: var(--W); height: calc(var(--W) * 1.25); left: calc(50% - var(--W) * var(--cx, .5)); top: calc(50% - var(--W) * 1.25 * var(--cy, .5)); }
+.fly-art.logo { --W: min(56vw / var(--w), 38vh / (var(--h) * 1.25)); }
+.fly-art img { inset: 0; width: 100%; height: 100%; }
+.fly-art .ext { left: -200%; top: -100%; width: 500%; height: 300%; object-fit: fill; }
+.fly-art.foto .art { -webkit-mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+@media (max-aspect-ratio: 4 / 5) { .fly-art.foto .art { -webkit-mask-image: linear-gradient(transparent, #000 10%, #000 86%, transparent); mask-image: linear-gradient(transparent, #000 10%, #000 86%, transparent); } }
+.fly.bw .fly-art img:not(.look) { filter: grayscale(1) contrast(1.05); } .fly.bw .art { object-position: 50% 20%; }
 .fly-in .ap-icon, .fly-in .dl-clover { animation: none; visibility: hidden; }
 .fly-hold [data-split] .w span { animation-play-state: paused; }
 .fly-done .ap-icon, .fly-done .dl-clover, .cs.fly-to { animation: none; }

@@ -409,6 +409,8 @@ window.SITE = {
       carousel: 'blocko-stockly'
     }
   },
+  // abertura do projeto: centro e tamanho da logo no card (gerado por abertura-projetos.py)
+  open: {"alhures": [0.672, 0.262, 0.32, 0.356], "jc-consultoria": [0.496, 0.5, 0.568, 0.468], "reborn": [0.498, 0.498, 0.71, 0.372], "gabriel-ramalho": [0.5, 0.5, 1, 1, 1], "georgia": [0.501, 0.497, 0.662, 0.374], "pedali": [0.505, 0.508, 0.525, 0.268], "atlas": [0.499, 0.505, 0.402, 0.334], "brovier": [0.499, 0.499, 0.448, 0.35], "toca": [0.499, 0.499, 0.388, 0.31], "precisa": [0.499, 0.499, 0.402, 0.322], "meucorre": [0.499, 0.499, 0.402, 0.322], "cofrim": [0.499, 0.499, 0.402, 0.322], "hubia": [0.499, 0.499, 0.402, 0.322], "petid": [0.499, 0.499, 0.492, 0.394], "menugo": [0.5, 0.499, 0.495, 0.394], "kanban": [0.499, 0.499, 0.492, 0.394], "barberflow": [0.499, 0.499, 0.492, 0.394], "stockly": [0.499, 0.499, 0.492, 0.394], "visio-fusion": [0.5, 0.5, 1, 1, 1], "deluccky": [0.472, 0.486, 0.715, 0.608], "blocko": [0.5, 0.5, 1, 1, 2], "mariane-lima": [0.499, 0.52, 0.498, 0.34], "aline-foletto": [0.51, 0.52, 0.36, 0.368], "bico-pitanga": [0.499, 0.499, 0.712, 0.338], "gustavo-baptista": [0.5, 0.5, 1, 1, 1], "thiago-guerra": [0.5, 0.5, 1, 1, 1], "natalia-pasin": [0.5, 0.5, 1, 1, 1], "b-tailor": [0.5, 0.5, 1, 1, 1]},
   projects: [
     {
       id: 'alhures', added: '2026-12-27',

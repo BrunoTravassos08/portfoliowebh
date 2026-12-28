@@ -719,28 +719,37 @@ if (BT_LITE) {
     const clean = () => { busy = false; document.querySelectorAll('.fly').forEach(o => o.remove()); root.classList.remove('fly-in', 'fly-hold', 'fly-out'); };
 
     // o que aparece na tela cheia: a primeira foto do card (logo em cores ou retrato em P&B); o preview só entra se não houver foto
-    const front = p => ({ src: `img/${p.photo || p.slides[0]}.webp`, bw: !!p.photo && !p.photoLogo, y: p.photoY === undefined ? (p.photo && !p.photoLogo ? .2 : .5) : p.photoY });
-    const dress = (ov, f) => { ov.classList.toggle('bw', !!f.bw); ov.style.setProperty('--y', f.y); };
+    const front = p => ({ src: `img/${p.photo || p.slides[0]}.webp`, bw: !!p.photo && !p.photoLogo, id: p.id, at: (S.open || {})[p.id] });
+    // arte + fundo continuado, posicionados pelo CSS (.fly-art). O <script> do <head> das páginas de case monta a mesma coisa
+    const dress = (ov, f) => {
+      const art = document.createElement('div'), at = f.at || [.5, .5, 1, 1, 1];
+      ov.classList.toggle('bw', !!f.bw); art.className = 'fly-art ' + ['logo', 'foto', 'arte'][at[4] | 0];
+      ['--cx', '--cy', '--w', '--h'].forEach((k, i) => art.style.setProperty(k, at[i]));
+      ov.append(art);
+      const ext = layer(art, `img/abre/${f.id}.webp`), big = layer(art, f.src);
+      ext.className = 'ext'; ext.onerror = () => ext.remove(); big.className = 'art';
+      return { art, big, ext };
+    };
 
     const grow = async (from, face, f, host) => { // from: moldura clicada; face: a imagem que está à vista nela
       const ov = document.createElement('div'); ov.className = 'fly'; ov.setAttribute('aria-hidden', 'true'); ov.style.visibility = 'hidden';
-      dress(ov, f);
-      const big = layer(ov, f.src), look = face && face.currentSrc && face.currentSrc !== big.src ? layer(ov, face.currentSrc) : null;
+      const { art, big, ext } = dress(ov, f), look = face && face.currentSrc ? layer(art, face.currentSrc) : null; // look: o que já estava à vista, some no caminho
+      if (look) look.className = 'look';
       host.append(ov);
-      await wait(big.decode(), 300);
+      await wait(Promise.all([big.decode(), ext.decode().catch(() => {})]), 400);
       const r = from.getBoundingClientRect(), rad = radius(from, r), y = face ? 0 : .5;
       if (look) Object.assign(look.style, { objectFit: 'cover', objectPosition: getComputedStyle(face).objectPosition, filter: getComputedStyle(face).filter });
       ov.style.visibility = ''; root.classList.add('fly-out'); // o 3D descansa enquanto a capa cresce
       await tween(520, t => {
         const k = ease(t);
-        frameAt(ov, r, rad, k); imgAt(big, r, .8, y, k);
-        if (look) { imgAt(look, r, .8, y, k); look.style.opacity = 1 - ramp(t, 0, .35); }
+        frameAt(ov, r, rad, k); imgAt(art, r, .8, y, k);
+        if (look) look.style.opacity = 1 - ramp(t, 0, .35);
       });
       return ov;
     };
 
     const land = async (ov, target) => {
-      const big = ov.querySelector('img'), pic = target && (target.matches('img') ? target : target.querySelector('img'));
+      const art = ov.querySelector('.fly-art'), big = art.querySelector('.art'), pic = target && (target.matches('img') ? target : target.querySelector('img'));
       ov.style.animation = 'none'; root.classList.remove('fly-out');
       if (pic) { pic.loading = 'eager'; await wait(Promise.all([document.fonts && document.fonts.ready, pic.decode()]), 700); }
       const r = target && target.getBoundingClientRect();
@@ -758,11 +767,11 @@ if (BT_LITE) {
         target.style.visibility = 'hidden';
         await tween(720, t => {
           const k = 1 - ease(t);
-          frameAt(ov, r, rad, k); imgAt(big, r, .8, ic ? .5 : at, k);
-          if (ic) { imgAt(ic, r, ar, .5, k); ic.style.opacity = ramp(t, .22, .55); }
+          frameAt(ov, r, rad, k); imgAt(art, r, .8, ic ? .5 : at, k);
+          if (ic) { imgAt(ic, r, ar, .5, k); ic.style.opacity = ramp(t, .2, .38); }
         });
       } else {
-        await tween(720, t => { const k = ease(t) * 100; ov.style.clipPath = `inset(0% 0% ${k}% 0%)`; big.style.transform = `translateY(${-k * .18}%)`; });
+        await tween(720, t => { const k = ease(t) * 100; ov.style.clipPath = `inset(0% 0% ${k}% 0%)`; art.style.transform = `translateY(${-k * .18}%)`; });
       }
       root.classList.add('fly-done'); if (target) target.style.visibility = '';
       clean();
@@ -808,7 +817,7 @@ if (BT_LITE) {
       const ready = new Set();
       const warm = e => {
         const hit = find(e.target); if (!hit || !hit[1] || ready.has(hit[1].id)) return;
-        ready.add(hit[1].id); new Image().src = front(hit[1]).src;
+        ready.add(hit[1].id); new Image().src = front(hit[1]).src; new Image().src = `img/abre/${hit[1].id}.webp`;
         if (hit[0].href) { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = hit[0].href; document.head.append(l); }
       };
       document.addEventListener('pointerover', warm, { passive: true }); document.addEventListener('pointerdown', warm, { passive: true });
