@@ -425,7 +425,9 @@ if (BT_LITE) {
     if (c) carousel(h, c);
   });
 
-  function carousel(host, c) {
+  // stage = ficha do projeto: slides inteiros e centralizados, com miniaturas (img/mini) no lugar dos pontinhos
+  const miniOf = s => 'img/mini/' + s.replace(/\.mp4$/, '').replace(/\//g, '_') + '.webp';
+  function carousel(host, c, stage) {
     host.innerHTML = `
       <div class="rail" data-cursor tabindex="0" aria-label="Slides de ${esc(c.name)}">
         ${c.slides.map((s, i) => `<button class="slide" type="button" data-i="${i}" aria-label="Ampliar slide ${i + 1} de ${c.slides.length}">
@@ -433,8 +435,10 @@ if (BT_LITE) {
           <span class="n">${i + 1}/${c.slides.length}</span></button>`).join('')}
       </div>
       <div class="ctrl">
+        ${stage ? `
+        <div class="minis">${c.slides.map((s, i) => `<button type="button" data-go="${i}" aria-label="Ir para o slide ${i + 1}"><img src="${miniOf(s)}" alt="" decoding="async" draggable="false"></button>`).join('')}</div>` : `
         <div class="dots">${c.slides.map(() => '<i></i>').join('')}</div>
-        <span class="hint">arraste e confira</span>
+        <span class="hint">arraste e confira</span>`}
         <div class="arrows">
           <button type="button" class="prev" aria-label="Slide anterior">${icon(ARROW_L)}</button>
           <button type="button" class="next" aria-label="Próximo slide">${icon(ARROW_R)}</button>
@@ -448,7 +452,23 @@ if (BT_LITE) {
       const max = rail.scrollWidth - rail.clientWidth;
       const idx = max <= 0 ? 0 : Math.round(rail.scrollLeft / max * (dots.length - 1));
       dots.forEach((d, i) => d.classList.toggle('on', i === idx));
+      if (stage) syncMinis();
     };
+    const strip = host.querySelector('.minis'), minis = strip ? [...strip.children] : [];
+    let seen = -1;
+    const syncMinis = () => { // acende as miniaturas dos slides que estão à vista e mantém a faixa acompanhando
+      const s = step(), first = Math.round(rail.scrollLeft / s), per = Math.max(1, Math.round((rail.clientWidth + 16) / s)), key = first * 100 + per;
+      if (key === seen) return; seen = key;
+      minis.forEach((m, i) => { const on = i >= first && i < first + per; m.classList.toggle('on', on); on ? m.setAttribute('aria-current', 'true') : m.removeAttribute('aria-current'); });
+      host.classList.toggle('all', c.slides.length <= per);
+      const f = minis[first], l = minis[Math.min(minis.length, first + per) - 1];
+      if (f) strip.scrollTo({ left: (f.offsetLeft + l.offsetLeft + l.offsetWidth - strip.clientWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+    };
+    if (strip) {
+      strip.addEventListener('error', e => { const i = minis.indexOf(e.target.parentNode); if (i > -1 && !e.target.dataset.full) { e.target.dataset.full = 1; e.target.src = `img/${c.slides[i].replace(/\.mp4$/, '')}.webp`; } }, true);
+      strip.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) rail.scrollTo({ left: +b.dataset.go * step(), behavior: reduce ? 'auto' : 'smooth' }); });
+      new ResizeObserver(() => { seen = -1; syncMinis(); }).observe(rail);
+    }
     rail.addEventListener('scroll', sync, { passive: true }); sync();
     host.querySelector('.prev').onclick = () => rail.scrollBy({ left: -step(), behavior: 'smooth' });
     host.querySelector('.next').onclick = () => rail.scrollBy({ left: step(), behavior: 'smooth' });
@@ -540,7 +560,7 @@ if (BT_LITE) {
   function openLb(c, i) {
     const pj = S.projects.find(p => p.id === c.id); if (pj && !here) lastSeen.set(pj);
     lbN = c.slides.length;
-    lbCap.innerHTML = `<b>${esc(c.name)}</b><span>${esc(c.role)} · ${esc(c.category)}</span>`;
+    lbCap.innerHTML = `<b>${esc(c.name)}</b><span>${esc(c.role)}${c.role.includes(c.category) ? '' : ' · ' + esc(c.category)}</span>`;
     lbRail.innerHTML = c.slides.map((s, k) => `<figure>${media(s, `${esc(c.name)}, slide ${k + 1}`, Math.abs(k - i) > 1)}</figure>`).join('');
     lb.classList.toggle('prova', c.slides[0].startsWith('prova/'));
     lb.showModal();
@@ -621,13 +641,15 @@ if (BT_LITE) {
     cs.innerHTML = `
       <div class="cs-top"><span>BRUNO <b>TRAVASSOS</b></span><span class="cs-crumb">Case · ${esc(c.category)}</span>
         <button class="cs-x" type="button" aria-label="Fechar o case">${icon('M6 6l12 12M18 6 6 18')}</button></div>
-      <div class="cs-in">
-        <header class="cs-head">
-          <div><span class="cs-chip">${esc(c.category)}</span><h2>${esc(c.name)}</h2><p class="cs-role">${esc(c.role)}</p></div>
-          <div><p>${esc(c.summary)}</p><div class="tags">${c.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>
-            <dl class="cs-stats">${stats.map(([n, k]) => `<div><dt>${String(n).padStart(2, '0')}</dt><dd>${k}</dd></div>`).join('')}</dl></div>
-        </header>
-        ${deck.length ? `<section class="cs-sec"><h3 class="cs-h">Apresentação <span>${posts.length ? 'o projeto em poucos slides' : 'arraste e confira'}</span></h3><div class="carousel cs-deck${c.deck ? ' cs-wide' : ''}"></div>${c.deckPdf ? `<p class="cs-pdf"><a class="btn" href="${esc(c.deckPdf)}" target="_blank" rel="noopener">Abrir em PDF ${icon(OUT)}</a></p>` : ''}</section>` : ''}
+      <div class="cs-in${c.deck ? ' cs-wide' : ''}">
+        <header class="cs-head"><h2>${esc(c.name)}</h2><p class="cs-role">${esc(c.role)}</p></header>
+        ${deck.length ? `<div class="carousel cs-deck"></div>` : ''}
+        <section class="cs-about">
+          <p>${esc(c.summary)}</p>
+          <div><div class="tags">${c.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>
+            <dl class="cs-stats">${stats.map(([n, k]) => `<div><dt>${String(n).padStart(2, '0')}</dt><dd>${k}</dd></div>`).join('')}</dl>
+            ${c.deckPdf ? `<a class="btn cs-pdf" href="${esc(c.deckPdf)}" target="_blank" rel="noopener">Abrir em PDF ${icon(OUT)}</a>` : ''}</div>
+        </section>
         ${films.length ? `<section class="cs-sec"><h3 class="cs-h">Logo animada <span>clique para ver com som</span></h3>
           <ul class="cs-films">${films.map((f, i) => `
             <li class="cs-film"><div class="cs-film-m">
@@ -653,10 +675,10 @@ if (BT_LITE) {
         <div class="nextp">${nextHtml(nextOf(c), true)}</div>
       </div>`;
     const deckHost = cs.querySelector('.cs-deck');
-    if (deckHost) carousel(deckHost, { ...c, slides: deck });
-    watch(cs); armFilms(cs);
     if (wpp) cs.append(wpp);
     if (!cs.open) cs.showModal();
+    if (deckHost) carousel(deckHost, { ...c, slides: deck }, true);
+    watch(cs); armFilms(cs);
     cs.scrollTop = 0;
   }
   // projetos sem página própria abrem a ficha; o resto continua no lightbox

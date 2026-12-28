@@ -1163,6 +1163,7 @@
   // textos montados pelos scripts com números ou nomes no meio
   const R = [
     [/^Slides de (.+)$/, (m, a) => `${tx(a)} slides`],
+    [/^Ir para o slide (\d+)$/, (m, a) => `Go to slide ${a}`],
     [/^Ampliar slide (\d+) de (\d+)$/, (m, a, b) => `Enlarge slide ${a} of ${b}`],
     [/^(.+), slide (\d+)$/, (m, a, b) => `${tx(a)}, slide ${b}`],
     [/^Abrir o case (.+)$/, (m, a) => `Open the ${tx(a)} case`],
